@@ -1,0 +1,271 @@
+<div class="view">
+  <div class="view-header">
+    <div>
+      <h2 class="page-title">Automation Planner</h2>
+      <p class="page-sub">Review validated plans and simulate them without running apps or bots.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-primary" (click)="showPipelineSelector.set(true)" [disabled]="creating()">
+        {{ creating() ? 'Opening…' : '+ Plan from pipeline' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Batch action bar -->
+  <div class="batch-bar" *ngIf="selectedCount() > 0">
+    <span class="batch-count">{{ selectedCount() }} selected</span>
+    <button class="btn-danger-sm" (click)="askDeleteBatch()">🗑 Delete selected</button>
+    <button class="btn-ghost-sm" (click)="clearSelected()">Clear</button>
+  </div>
+
+  <!-- Pipeline Selector Modal -->
+  <div class="modal-overlay" *ngIf="showPipelineSelector()" (click)="showPipelineSelector.set(false)">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Select a Pipeline</h3>
+        <button class="btn-ghost" (click)="showPipelineSelector.set(false)">✕</button>
+      </div>
+      <p class="modal-sub">Select a pipeline to open its conversation history. Start a planning run explicitly from the AI Monitor.</p>
+      <div class="pipeline-options">
+        <div *ngFor="let p of pipelines()" class="pipeline-option" role="button" tabindex="0"
+             (click)="createFor(p.id)" (keydown)="activatePipelineOption($event, p.id)">
+          <div class="opt-title">{{ p.name || p.main_task }} ▶ Open in AI Monitor</div>
+          <div class="opt-meta">{{ p.raw_event_count }} events · {{ (p.confidence * 100).toFixed(0) }}% conf</div>
+        </div>
+        <p *ngIf="pipelines().length === 0" class="text-dim">No ready pipelines. Process sessions first.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-row" *ngIf="loading()">
+    <span class="spinner"></span> Loading automation plans...
+  </div>
+  <div class="exec-error" *ngIf="loadError()">⚠ {{ loadError() }} <button class="btn-ghost" (click)="load()">Retry</button></div>
+
+  <div class="split-view" *ngIf="!loading() && !loadError()">
+    <!-- Plan List -->
+    <div class="list-panel">
+      <!-- Select all -->
+      <div class="list-select-all" *ngIf="plans().length > 0">
+        <label class="checkbox-label">
+          <input type="checkbox" [checked]="allSelected()" (change)="toggleSelectAll()" />
+          Select all
+        </label>
+      </div>
+
+      <div *ngIf="plans().length === 0" class="empty-state">
+        <div class="empty-icon">▶</div>
+        <p>No automation plans yet.</p>
+      </div>
+
+      <div *ngFor="let p of plans()" class="list-item"
+           role="button" tabindex="0"
+           [class.selected]="selected()?.id === p.id"
+           [class.checked]="isSelected(p.id)"
+           (click)="select(p)" (keydown)="activatePlanRow($event, p)">
+        <div class="item-row-controls" (click)="$event.stopPropagation()">
+          <input type="checkbox" [checked]="isSelected(p.id)" (change)="toggleSelect(p.id, $event)" />
+        </div>
+        <div class="item-content">
+          <div class="item-top">
+            <span class="item-title" *ngIf="editingNameId() !== p.id" (dblclick)="startEditName(p, $event)">{{ p.name || ('Plan ' + p.id.slice(0, 8)) }}</span>
+            <input *ngIf="editingNameId() === p.id" class="name-edit-input"
+                   [value]="editingNameValue"
+                   (input)="editingNameValue = $any($event.target).value"
+                   (keyup.enter)="saveEditName(p.id)"
+                   (keyup.escape)="cancelEditName()"
+                   (blur)="saveEditName(p.id)"
+                   (click)="$event.stopPropagation()"
+                   autofocus />
+            <span class="badge" [ngClass]="'badge-' + p.status">{{ p.status }}</span>
+            <span class="badge synthetic-badge" *ngIf="isSyntheticPlan(p)" title="Static sample data; no model generated this plan">Synthetic sample · no AI generation</span>
+            <button class="btn-icon-rename" (click)="startEditName(p, $event)" title="Rename">✏</button>
+            <button class="btn-icon-danger" (click)="askDeleteSingle(p.id, $event)" title="Delete plan">🗑</button>
+          </div>
+          <div class="item-meta">
+            <span>Pipeline: {{ p.pipeline_id.slice(0, 8) }}...</span>
+            <span>{{ p.created_at | date:'MMM d, HH:mm' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="detail-panel" *ngIf="selected(); else noSel">
+      <div class="detail-header">
+        <h3 class="detail-title">{{ selected()!.name || ('Plan ' + selected()!.id.slice(0,8)) }}</h3>
+        <div class="detail-actions">
+          <span class="badge" [ngClass]="'badge-' + selected()!.status">{{ selected()!.status }}</span>
+          <span class="badge synthetic-badge" *ngIf="isSyntheticPlan(selected()!)">Synthetic sample · no AI generation</span>
+          <button class="btn-ghost" (click)="clear()">✕</button>
+        </div>
+      </div>
+
+      <div class="plan-meta-row">
+        <span class="meta-chip">Pipeline: {{ selected()!.pipeline_id.slice(0, 8) }}…</span>
+        <span class="meta-chip">{{ selected()!.created_at | date:'MMM d, HH:mm' }}</span>
+      </div>
+      <div class="exec-error" *ngIf="detailError()">⚠ {{ detailError() }}</div>
+
+      <!-- ── Simulation preview: never executes generated code ─────────── -->
+      <div class="exec-section">
+        <div class="exec-header">
+          <h4 class="section-title">Simulation preview · no apps or bots are run</h4>
+          <div class="exec-actions">
+            <button class="btn-execute" (click)="executeSelected()"
+                    [disabled]="isExecuting() || selected()!.status === 'running'">
+              <span *ngIf="!isExecuting()">▶ Simulate plan</span>
+              <span *ngIf="isExecuting()"><span class="spinner"></span> Opening replay…</span>
+            </button>
+            <button class="btn-ghost" (click)="stopExecution()" *ngIf="isExecuting()">Close live view</button>
+          </div>
+        </div>
+        <p class="text-dim">This previews ordered steps only. It does not open Firefox, contact YouTube, execute Python, or verify an outcome.</p>
+        <p *ngIf="activeRun()" class="text-dim">Saved run {{ activeRun()!.id.slice(0, 8) }} · {{ activeRun()!.status }} · verification not performed</p>
+
+        <div class="exec-error" *ngIf="executionError()">⚠ {{ executionError() }}</div>
+
+        <div class="simulation-history" *ngIf="simulationRuns().length">
+          <h4 class="section-title">Saved simulation history</h4>
+          <button class="btn-ghost" *ngFor="let run of simulationRuns()" (click)="viewRun(run)">
+            {{ run.started_at | date:'MMM d, HH:mm:ss' }} · {{ run.status }} · {{ run.id.slice(0, 8) }}
+          </button>
+        </div>
+
+        <div class="exec-results" *ngIf="executionResults().length > 0">
+          <div *ngFor="let evt of executionResults()" class="exec-event"
+               [ngClass]="'ee-' + (evt.event || 'unknown')">
+            <span class="ee-icon">{{ execEventIcon(evt) }}</span>
+            <span class="ee-label">{{ evt.step_name || evt.event }} <small *ngIf="evt.message">— {{ evt.message }}</small></span>
+            <span class="ee-status" *ngIf="evt.status">{{ evt.status }}</span>
+            <span class="ee-error" *ngIf="evt.error">{{ evt.error }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="permission-section">
+        <h4 class="section-title">Live execution readiness</h4>
+        <p class="permission-warning">Blocked. Capability declarations are untrusted; simulation is the only run mode.</p>
+        <p class="exec-error" *ngIf="permissionReviewError()">{{ permissionReviewError() }}</p>
+        <div *ngIf="permissionReview() as review">
+          <p class="permission-note">{{ review.reason }}</p>
+          <div class="permission-step" *ngFor="let item of review.steps">
+            <strong>{{ item.step_name }}</strong>
+            <span>Requested: {{ item.declared_capabilities.length ? item.declared_capabilities.join(', ') : 'not declared' }}</span>
+            <span *ngIf="item.target_app">App: {{ item.target_app }}</span>
+            <span *ngIf="item.target_domain">Domain: {{ item.target_domain }}</span>
+            <span *ngIf="item.approval_required">Approval required</span>
+            <span *ngIf="item.capture_consent_required">Capture consent required</span>
+            <small>Blocked: {{ formatBlockers(item.blockers) }}</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Agent Trace Cards ─────────────────────────────────────────────── -->
+      <div class="trace-section">
+        <div class="trace-section-header">
+          <h4 class="section-title">Planning agent summaries</h4>
+          <button class="btn-ghost" (click)="viewPlanningTraces()">View in AI Monitor</button>
+          <span class="trace-hint" *ngIf="!planRunsLoading() && planRuns().length === 0">
+            No planning traces yet. Simulation does not run agents.
+          </span>
+        </div>
+
+        <div class="trace-loading" *ngIf="planRunsLoading()">
+          <span class="spinner"></span> Loading agent traces…
+        </div>
+
+        <!-- Agent cards row -->
+        <div class="agent-cards" *ngIf="!planRunsLoading() && planRuns().length > 0">
+          <div *ngFor="let run of planRuns()" class="agent-card"
+               [style.--agent-color]="agentColor(run.agent_name)">
+
+            <!-- Card header -->
+            <div class="agent-card-header">
+              <div class="card-agent-info">
+                <span class="card-icon">{{ agentIcon(run.agent_name) }}</span>
+                <span class="card-name" [style.color]="agentColor(run.agent_name)">
+                  {{ run.agent_name }}
+                </span>
+              </div>
+              <div class="card-meta">
+                <span class="card-status" [ngClass]="'s-' + run.status">{{ run.status }}</span>
+                <span class="card-calls">{{ run.llm_call_count }} calls</span>
+                <span class="card-dur">{{ formatDuration(run) }}</span>
+              </div>
+            </div>
+
+            <!-- Summary always visible -->
+            <div class="card-summary">
+              <div *ngIf="run.input_summary" class="summary-row">
+                <span class="sum-label">In</span>
+                <span class="sum-text">{{ run.input_summary }}</span>
+              </div>
+              <div *ngIf="run.output_summary" class="summary-row">
+                <span class="sum-label">Out</span>
+                <span class="sum-text">{{ run.output_summary }}</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Execution Steps ──────────────────────────────────────────────── -->
+      <div class="steps-section">
+        <h4 class="section-title">Planned Steps (not executed)</h4>
+        <div class="trace-loading" *ngIf="stepsLoading()">
+          <span class="spinner"></span> Loading steps…
+        </div>
+        <div *ngIf="!stepsLoading()">
+          <div *ngIf="selectedSteps().length === 0" class="text-dim">No steps in this plan.</div>
+          <div *ngFor="let step of selectedSteps(); let i = index" class="step-item">
+            <div class="step-num">{{ i + 1 }}</div>
+            <div class="step-body">
+              <div class="step-top">
+                <span class="step-name">{{ step.name }}</span>
+                <span class="step-type-badge"
+                      [style.background]="stepTypeColor(step.step_type) + '22'"
+                      [style.color]="stepTypeColor(step.step_type)">
+                  {{ step.step_type }}
+                </span>
+                <span class="badge" [ngClass]="'badge-' + (step.status ?? 'pending')">
+                  {{ step.status ?? 'pending' }}
+                </span>
+              </div>
+              <div class="step-meta">
+                <span *ngIf="step.bot_name">Bot: {{ step.bot_name }}</span>
+                <span *ngIf="step.typed_bot_draft_id">Typed bot draft: {{ step.typed_bot_draft_id.slice(0, 8) }} · review under Workflows → Bots</span>
+                <span *ngIf="step.outputs?.length">→ {{ step.outputs.join(', ') }}</span>
+                <span *ngIf="step.depends_on?.length">Needs: {{ step.depends_on.join(', ') }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <ng-template #noSel>
+      <div class="detail-panel detail-empty">
+        <div class="empty-icon">▶</div>
+        <p>Select a plan to view steps</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Confirm delete modal -->
+  <div class="modal-overlay" *ngIf="confirmingDelete()" (click)="cancelDelete()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <h3>Confirm Delete</h3>
+      <p *ngIf="confirmingDelete() === 'single'">Delete this automation plan? This cannot be undone.</p>
+      <p *ngIf="confirmingDelete() === 'batch'">Delete {{ selectedCount() }} automation plan(s)? This cannot be undone.</p>
+      <p class="error-text" *ngIf="deleteError()">{{ deleteError() }}</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" (click)="cancelDelete()">Cancel</button>
+        <button class="btn-danger" (click)="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</div>

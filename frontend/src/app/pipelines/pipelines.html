@@ -1,0 +1,153 @@
+<div class="view">
+
+  <!-- Page Header -->
+  <div class="view-header">
+    <div>
+      <h2 class="page-title">Pipeline Manager</h2>
+      <p class="page-sub">OpenAdapt recordings processed into structured task pipelines</p>
+    </div>
+    <div class="header-actions">
+      <select class="filter-select" [value]="statusFilter()" (change)="statusFilter.set($any($event.target).value)">
+        <option value="all">All Status</option>
+        <option value="ready">Ready</option>
+        <option value="inferred">Inferred</option>
+        <option value="segmented">Segmented</option>
+        <option value="raw">Raw</option>
+      </select>
+      <button class="btn-primary" (click)="processNew()" [disabled]="processing()">
+        {{ processing() ? 'Processing...' : '+ Process Sessions' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Batch action bar -->
+  <div class="batch-bar" *ngIf="selectedCount() > 0">
+    <span class="batch-count">{{ selectedCount() }} selected</span>
+    <button class="btn-danger-sm" (click)="askDeleteBatch()">🗑 Delete selected</button>
+    <button class="btn-ghost-sm" (click)="clearSelected()">Clear</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-row" *ngIf="loading()">
+    <span class="spinner"></span> Loading pipelines...
+  </div>
+  <div class="loading-row" *ngIf="loadError()">⚠ {{ loadError() }} <button class="btn-secondary" (click)="load()">Retry</button></div>
+
+  <!-- Main Grid -->
+  <div class="split-view" *ngIf="!loading() && !loadError()">
+
+    <!-- Pipeline List -->
+    <div class="list-panel">
+      <!-- Select all -->
+      <div class="list-select-all" *ngIf="filtered().length > 0">
+        <label class="checkbox-label">
+          <input type="checkbox" [checked]="allSelected()" (change)="toggleSelectAll()" />
+          Select all
+        </label>
+      </div>
+
+      <div *ngIf="filtered().length === 0" class="empty-state">
+        <div class="empty-icon">⟁</div>
+        <p>No pipelines found.</p>
+        <p class="empty-sub">Record a task in the <strong>Captures</strong> tab, then click Process Sessions.</p>
+      </div>
+
+      <div *ngFor="let p of filtered()"
+           class="list-item"
+           role="button" tabindex="0" [attr.aria-label]="'Select pipeline ' + (p.name || p.main_task || p.id)"
+           [class.selected]="selected()?.id === p.id"
+           [class.checked]="isSelected(p.id)"
+           (click)="select(p)" (keydown)="onPipelineKey($event, p)">
+        <div class="item-row-controls" (click)="$event.stopPropagation()">
+          <input type="checkbox" [checked]="isSelected(p.id)" (change)="toggleSelect(p.id, $event)" />
+        </div>
+        <div class="item-content">
+          <div class="item-top">
+            <span class="item-title" *ngIf="editingNameId() !== p.id" (dblclick)="startEditName(p, $event)">{{ p.name || p.main_task || 'Untitled Pipeline' }}</span>
+            <input *ngIf="editingNameId() === p.id" class="name-edit-input"
+                   [value]="editingNameValue"
+                   (input)="editingNameValue = $any($event.target).value"
+                   (keyup.enter)="saveEditName(p.id)"
+                   (keyup.escape)="cancelEditName()"
+                   (blur)="saveEditName(p.id)"
+                   (click)="$event.stopPropagation()"
+                   autofocus />
+            <span class="badge" [ngClass]="'badge-' + p.status">{{ p.status }}</span>
+            <span class="badge" *ngIf="p.session_id === 'demo_youtube_session'">Sample demo</span>
+            <button class="btn-icon-rename" (click)="startEditName(p, $event)" title="Rename">✏</button>
+            <button class="btn-icon-danger" (click)="askDeleteSingle(p.id, $event)" title="Delete pipeline">🗑</button>
+          </div>
+          <p class="item-sub">{{ p.main_intent || p.session_id }}</p>
+          <div class="item-meta">
+            <span>{{ p.raw_event_count }} events</span>
+            <span>{{ (p.confidence * 100).toFixed(0) }}% conf</span>
+            <span>{{ p.created_at | date:'MMM d, HH:mm' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="detail-panel" *ngIf="selected(); else noSelection">
+      <div class="detail-header">
+        <h3 class="detail-title">{{ selected()!.main_task }}</h3>
+        <div class="detail-actions">
+          <button class="btn-secondary" (click)="buildAgent(selected()!.id)">
+            Create desktop agent
+          </button>
+          <button class="btn-ghost" (click)="clearSelection()">✕</button>
+        </div>
+      </div>
+
+      <p class="detail-intent">{{ selected()!.main_intent }}</p>
+      <p class="detail-intent" *ngIf="selected()!.session_id === 'demo_youtube_session'">Sample data only — no browser activity was captured or performed.</p>
+      <p class="detail-intent" *ngIf="detailError()">⚠ {{ detailError() }}</p>
+
+      <!-- Pipeline Node Graph -->
+      <div class="section">
+        <div class="section-header-row">
+          <h4 class="section-title">Task Graph</h4>
+          <span class="graph-hint">Click a node to view/edit · Drag to reposition · + between nodes to add</span>
+        </div>
+        <div *ngIf="subtasksLoading()" class="loading-row">
+          <span class="spinner"></span> Loading graph...
+        </div>
+        <app-pipeline-graph
+          *ngIf="!subtasksLoading()"
+          [mainTask]="selected()!.name || selected()!.main_task"
+          [mainIntent]="selected()!.main_intent"
+          [subtaskData]="subtasks()"
+          (graphChanged)="onGraphChanged($event)">
+        </app-pipeline-graph>
+      </div>
+
+      <div class="section agent-guidance">
+        <h4 class="section-title">Create a desktop agent</h4>
+        <p class="text-dim">The task graph is the reviewed source for the agent. Select <strong>Create desktop agent</strong> above to set its goal, choose its model, and run it through the permissioned desktop-control system.</p>
+      </div>
+    </div>
+
+    <ng-template #noSelection>
+      <div class="detail-panel detail-empty">
+        <div class="empty-icon">⟁</div>
+        <p>Select a pipeline to view details</p>
+      </div>
+    </ng-template>
+
+  </div>
+
+  <!-- Confirm delete modal -->
+  <div class="modal-overlay" *ngIf="confirmingDelete()" (click)="cancelDelete()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <h3>Confirm Delete</h3>
+      <p *ngIf="confirmingDelete() === 'single'">Delete this pipeline? This cannot be undone.</p>
+      <p *ngIf="confirmingDelete() === 'batch'">Delete {{ selectedCount() }} pipeline(s)? This cannot be undone.</p>
+      <p class="error-text" *ngIf="deleteError()">{{ deleteError() }}</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" (click)="cancelDelete()">Cancel</button>
+        <button class="btn-danger" (click)="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,8 @@
+/home/jaasiel/Documents/Agents/pcos/frontend/README.md
+/home/jaasiel/Documents/Agents/pcos/frontend/src/app/app.html
+/home/jaasiel/Documents/Agents/pcos/frontend/src/app/dashboard/dashboard.html
+/home/jaasiel/Documents/Agents/pcos/frontend/src/index.html
+/home/jaasiel/Documents/Agents/pcos/pcos-1-core-architecture.md
+/home/jaasiel/Documents/Agents/pcos/pcos-2-automation-engine.md
+/home/jaasiel/Documents/Agents/pcos/pcos-3-enterprise-and-gtm.md
+/home/jaasiel/Documents/Agents/pcos/pcos_document.md

@@ -1,0 +1,3603 @@
+{
+  "nodes": [
+    {
+      "id": "app_init",
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "backend/app/__init__.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "ai_init",
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "backend/app/ai/__init__.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "ai_intent_inference",
+      "label": "intent_inference.py",
+      "file_type": "code",
+      "source_file": "backend/app/ai/intent_inference.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "ai_intent_inference_infer_intent",
+      "label": "infer_intent()",
+      "file_type": "code",
+      "source_file": "backend/app/ai/intent_inference.py",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "ai_intent_inference_rationale_13",
+      "label": "Calls local LLM via LM Studio to infer the user's intent.     Returns a structur",
+      "file_type": "rationale",
+      "source_file": "backend/app/ai/intent_inference.py",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "collectors_init",
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "backend/app/collectors/__init__.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "collectors_openadapt_client",
+      "label": "openadapt_client.py",
+      "file_type": "code",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "collectors_openadapt_client_get_latest_openadapt_db",
+      "label": "get_latest_openadapt_db()",
+      "file_type": "code",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "collectors_openadapt_client_fetch_recent_events",
+      "label": "fetch_recent_events()",
+      "file_type": "code",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "collectors_openadapt_client_rationale_11",
+      "label": "Finds the most recently modified SQLite database in the OpenAdapt captures direc",
+      "file_type": "rationale",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "collectors_openadapt_client_rationale_28",
+      "label": "Fetches recent action and window events from the active OpenAdapt database.",
+      "file_type": "rationale",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "db_init",
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "backend/app/db/__init__.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "db_memory_store",
+      "label": "memory_store.py",
+      "file_type": "code",
+      "source_file": "backend/app/db/memory_store.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "db_memory_store_get_connection",
+      "label": "get_connection()",
+      "file_type": "code",
+      "source_file": "backend/app/db/memory_store.py",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "db_memory_store_init_db",
+      "label": "init_db()",
+      "file_type": "code",
+      "source_file": "backend/app/db/memory_store.py",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main",
+      "label": "main.py",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_poll_openadapt",
+      "label": "poll_openadapt()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_poll_purger",
+      "label": "poll_purger()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_startup_event",
+      "label": "startup_event()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L56",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_read_root",
+      "label": "read_root()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L63",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_get_tasks",
+      "label": "get_tasks()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L67",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_get_world_state",
+      "label": "get_world_state()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L88",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_get_bots",
+      "label": "get_bots()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L92",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_dry_run_bot",
+      "label": "dry_run_bot()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L115",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_approve_bot",
+      "label": "approve_bot()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L124",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_get_settings",
+      "label": "get_settings()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L133",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_update_settings",
+      "label": "update_settings()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L137",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_get_audit_logs",
+      "label": "get_audit_logs()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L153",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_trigger_purge",
+      "label": "trigger_purge()",
+      "file_type": "code",
+      "source_file": "backend/app/main.py",
+      "source_location": "L162",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_main_rationale_46",
+      "label": "Background task that purges expired raw data every hour.",
+      "file_type": "rationale",
+      "source_file": "backend/app/main.py",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_init",
+      "label": "__init__.py",
+      "file_type": "code",
+      "source_file": "backend/app/processing/__init__.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_privacy",
+      "label": "privacy.py",
+      "file_type": "code",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_privacy_get_privacy_settings",
+      "label": "get_privacy_settings()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_privacy_should_exclude_event",
+      "label": "should_exclude_event()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_privacy_purge_expired_raw_data",
+      "label": "purge_expired_raw_data()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L43",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_privacy_rationale_6",
+      "label": "Retrieves settings from the database.",
+      "file_type": "rationale",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_privacy_rationale_27",
+      "label": "Checks if an event should be ignored based on application or window title.",
+      "file_type": "rationale",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_privacy_rationale_44",
+      "label": "Deletes raw events and screenshots older than configured retention hours.",
+      "file_type": "rationale",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L44",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_routing",
+      "label": "routing.py",
+      "file_type": "code",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_routing_evaluate_subtasks_for_bots",
+      "label": "evaluate_subtasks_for_bots()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_routing_synthesize_script",
+      "label": "synthesize_script()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L58",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_routing_rationale_7",
+      "label": "Scans completed subtasks, computes repetition & determinism,      and synthesize",
+      "file_type": "rationale",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_routing_rationale_59",
+      "label": "Asks the local LLM to generate a parameterized automation script for OpenAdapt.",
+      "file_type": "rationale",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L59",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_segmentation",
+      "label": "segmentation.py",
+      "file_type": "code",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_segmentation_tasksegmentation",
+      "label": "TaskSegmentation",
+      "file_type": "code",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_segmentation_tasksegmentation_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_segmentation_tasksegmentation_process_world_state",
+      "label": ".process_world_state()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_segmentation_tasksegmentation_handle_boundary",
+      "label": "._handle_boundary()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_segmentation_tasksegmentation_save_task",
+      "label": "._save_task()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L60",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_segmentation_rationale_12",
+      "label": "Examines the world state for task boundaries (cheap boundary detection).",
+      "file_type": "rationale",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_world_state",
+      "label": "world_state.py",
+      "file_type": "code",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_world_state_worldstatemanager",
+      "label": "WorldStateManager",
+      "file_type": "code",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_world_state_worldstatemanager_init",
+      "label": ".__init__()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_world_state_worldstatemanager_update_from_event",
+      "label": ".update_from_event()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_world_state_worldstatemanager_get_state",
+      "label": ".get_state()",
+      "file_type": "code",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "processing_world_state_rationale_15",
+      "label": "Takes a raw event (e.g., from screenpipe) and updates the current world state.",
+      "file_type": "rationale",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular",
+      "label": "angular.json",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_schema",
+      "label": "$schema",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_cli",
+      "label": "cli",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_cli_packagemanager",
+      "label": "packageManager",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_newprojectroot",
+      "label": "newProjectRoot",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_projects",
+      "label": "projects",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_projects_frontend",
+      "label": "frontend",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_frontend_projecttype",
+      "label": "projectType",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_frontend_schematics",
+      "label": "schematics",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_frontend_root",
+      "label": "root",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_frontend_sourceroot",
+      "label": "sourceRoot",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_frontend_prefix",
+      "label": "prefix",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_frontend_architect",
+      "label": "architect",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_architect_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_build_builder",
+      "label": "builder",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_build_options",
+      "label": "options",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_options_browser",
+      "label": "browser",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_options_tsconfig",
+      "label": "tsConfig",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_options_assets",
+      "label": "assets",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_options_styles",
+      "label": "styles",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_build_configurations",
+      "label": "configurations",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_configurations_production",
+      "label": "production",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_production_budgets",
+      "label": "budgets",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_production_outputhashing",
+      "label": "outputHashing",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_configurations_development",
+      "label": "development",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_development_optimization",
+      "label": "optimization",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L48",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_development_extractlicenses",
+      "label": "extractLicenses",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L49",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_development_sourcemap",
+      "label": "sourceMap",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L50",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_build_defaultconfiguration",
+      "label": "defaultConfiguration",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_architect_serve",
+      "label": "serve",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L55",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_serve_builder",
+      "label": "builder",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L56",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_serve_configurations",
+      "label": "configurations",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_production_buildtarget",
+      "label": "buildTarget",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L59",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_development_buildtarget",
+      "label": "buildTarget",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L62",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_serve_defaultconfiguration",
+      "label": "defaultConfiguration",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L65",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_architect_test",
+      "label": "test",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L67",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_angular_test_builder",
+      "label": "builder",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L68",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package",
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_scripts",
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_scripts_ng",
+      "label": "ng",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_scripts_start",
+      "label": "start",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_scripts_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_scripts_watch",
+      "label": "watch",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_scripts_test",
+      "label": "test",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_private",
+      "label": "private",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_packagemanager",
+      "label": "packageManager",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies",
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_angular_common",
+      "label": "@angular/common",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_angular_compiler",
+      "label": "@angular/compiler",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_angular_core",
+      "label": "@angular/core",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_angular_forms",
+      "label": "@angular/forms",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_angular_platform_browser",
+      "label": "@angular/platform-browser",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_angular_router",
+      "label": "@angular/router",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_lucide_angular",
+      "label": "lucide-angular",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_rxjs",
+      "label": "rxjs",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_dependencies_tslib",
+      "label": "tslib",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies",
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_angular_build",
+      "label": "@angular/build",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_angular_cli",
+      "label": "@angular/cli",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_angular_compiler_cli",
+      "label": "@angular/compiler-cli",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_autoprefixer",
+      "label": "autoprefixer",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_jsdom",
+      "label": "jsdom",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_postcss",
+      "label": "postcss",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_prettier",
+      "label": "prettier",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_tailwindcss",
+      "label": "tailwindcss",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_typescript",
+      "label": "typescript",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_package_devdependencies_vitest",
+      "label": "vitest",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service",
+      "label": "api.service.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice",
+      "label": "ApiService",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_constructor",
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_gettasks",
+      "label": ".getTasks()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_getworldstate",
+      "label": ".getWorldState()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_getbots",
+      "label": ".getBots()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_dryrunbot",
+      "label": ".dryRunBot()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_approvebot",
+      "label": ".approveBot()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_getsettings",
+      "label": ".getSettings()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_updatesettings",
+      "label": ".updateSettings()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_getauditlogs",
+      "label": ".getAuditLogs()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_api_service_apiservice_triggerpurge",
+      "label": ".triggerPurge()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_app_config",
+      "label": "app.config.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.config.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_app_config_appconfig",
+      "label": "appConfig",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.config.ts",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_app_spec",
+      "label": "app.spec.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_app",
+      "label": "app.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_app_appcomponent",
+      "label": "AppComponent",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.ts",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard",
+      "label": "dashboard.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent",
+      "label": "DashboardComponent",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_constructor",
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L70",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_ngoninit",
+      "label": ".ngOnInit()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L72",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_ngondestroy",
+      "label": ".ngOnDestroy()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L77",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_settab",
+      "label": ".setTab()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L81",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_fetchdata",
+      "label": ".fetchData()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L86",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_selectbot",
+      "label": ".selectBot()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L126",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_dryrun",
+      "label": ".dryRun()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L128",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_approve",
+      "label": ".approve()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L137",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_addexclusion",
+      "label": ".addExclusion()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L147",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_removeexclusion",
+      "label": ".removeExclusion()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L155",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_savesettings",
+      "label": ".saveSettings()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L159",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_triggerpurge",
+      "label": ".triggerPurge()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L168",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_setfallbackdata",
+      "label": ".setFallbackData()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L180",
+      "_origin": "ast"
+    },
+    {
+      "id": "dashboard_dashboard_dashboardcomponent_setfallbackbots",
+      "label": ".setFallbackBots()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L190",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_main",
+      "label": "main.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_tailwind_config",
+      "label": "tailwind.config.js",
+      "file_type": "code",
+      "source_file": "frontend/tailwind.config.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "ai_intent_inference",
+      "target": "openai",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/ai/intent_inference.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "ai_intent_inference",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/ai/intent_inference.py",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "ai_intent_inference",
+      "target": "os",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/ai/intent_inference.py",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "ai_intent_inference",
+      "target": "ai_intent_inference_infer_intent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/ai/intent_inference.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "ai_intent_inference_rationale_13",
+      "target": "ai_intent_inference_infer_intent",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/ai/intent_inference.py",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client",
+      "target": "sqlite3",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client",
+      "target": "os",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client",
+      "target": "glob",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client",
+      "target": "app_processing_privacy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client",
+      "target": "collectors_openadapt_client_get_latest_openadapt_db",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client",
+      "target": "collectors_openadapt_client_fetch_recent_events",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client_fetch_recent_events",
+      "target": "collectors_openadapt_client_get_latest_openadapt_db",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client_rationale_11",
+      "target": "collectors_openadapt_client_get_latest_openadapt_db",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client_rationale_28",
+      "target": "collectors_openadapt_client_fetch_recent_events",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "db_memory_store",
+      "target": "sqlite3",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/db/memory_store.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "db_memory_store",
+      "target": "os",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/db/memory_store.py",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "db_memory_store",
+      "target": "db_memory_store_get_connection",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/db/memory_store.py",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "db_memory_store",
+      "target": "db_memory_store_init_db",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/db/memory_store.py",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "db_memory_store_init_db",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/db/memory_store.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "asyncio",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "fastapi_middleware_cors",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "os",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_db_memory_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_collectors_openadapt_client",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_processing_world_state",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_processing_segmentation",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_processing_routing",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_processing_privacy",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_poll_openadapt",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_poll_purger",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_startup_event",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_read_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_get_tasks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_get_world_state",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L88",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_get_bots",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L92",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_dry_run_bot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L115",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_approve_bot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L124",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_get_settings",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L133",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_update_settings",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L137",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_get_audit_logs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L153",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main",
+      "target": "app_main_trigger_purge",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L162",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_startup_event",
+      "target": "app_main_poll_openadapt",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_startup_event",
+      "target": "app_main_poll_purger",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_rationale_46",
+      "target": "app_main_poll_purger",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy",
+      "target": "sqlite3",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy",
+      "target": "app_db_memory_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy",
+      "target": "processing_privacy_get_privacy_settings",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy",
+      "target": "processing_privacy_should_exclude_event",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy",
+      "target": "processing_privacy_purge_expired_raw_data",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy_should_exclude_event",
+      "target": "processing_privacy_get_privacy_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy_purge_expired_raw_data",
+      "target": "processing_privacy_get_privacy_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy_rationale_6",
+      "target": "processing_privacy_get_privacy_settings",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy_rationale_27",
+      "target": "processing_privacy_should_exclude_event",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy_rationale_44",
+      "target": "processing_privacy_purge_expired_raw_data",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing",
+      "target": "json",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing",
+      "target": "random",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing",
+      "target": "app_db_memory_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing",
+      "target": "app_ai_intent_inference",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing",
+      "target": "processing_routing_evaluate_subtasks_for_bots",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing",
+      "target": "processing_routing_synthesize_script",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing_evaluate_subtasks_for_bots",
+      "target": "processing_routing_synthesize_script",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing_rationale_7",
+      "target": "processing_routing_evaluate_subtasks_for_bots",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing_rationale_59",
+      "target": "processing_routing_synthesize_script",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation",
+      "target": "app_ai_intent_inference",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation",
+      "target": "app_db_memory_store",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation",
+      "target": "processing_segmentation_tasksegmentation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_tasksegmentation",
+      "target": "processing_segmentation_tasksegmentation_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_tasksegmentation",
+      "target": "processing_segmentation_tasksegmentation_process_world_state",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_tasksegmentation",
+      "target": "processing_segmentation_tasksegmentation_handle_boundary",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_tasksegmentation",
+      "target": "processing_segmentation_tasksegmentation_save_task",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_tasksegmentation_process_world_state",
+      "target": "processing_segmentation_tasksegmentation_handle_boundary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_tasksegmentation_handle_boundary",
+      "target": "processing_segmentation_tasksegmentation_save_task",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L55",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_rationale_12",
+      "target": "processing_segmentation_tasksegmentation_process_world_state",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_world_state",
+      "target": "datetime",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_world_state",
+      "target": "processing_world_state_worldstatemanager",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_world_state_worldstatemanager",
+      "target": "processing_world_state_worldstatemanager_init",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_world_state_worldstatemanager",
+      "target": "processing_world_state_worldstatemanager_update_from_event",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_world_state_worldstatemanager",
+      "target": "processing_world_state_worldstatemanager_get_state",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L41",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_world_state_rationale_15",
+      "target": "processing_world_state_worldstatemanager_update_from_event",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/processing/world_state.py",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular",
+      "target": "frontend_angular_schema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular",
+      "target": "frontend_angular_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular",
+      "target": "frontend_angular_cli",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_cli",
+      "target": "frontend_angular_cli_packagemanager",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular",
+      "target": "frontend_angular_newprojectroot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular",
+      "target": "frontend_angular_projects",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_projects",
+      "target": "frontend_angular_projects_frontend",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_projecttype",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_schematics",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_root",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_sourceroot",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_prefix",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_architect",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_frontend_architect",
+      "target": "frontend_angular_architect_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_architect_build",
+      "target": "frontend_angular_build_builder",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_architect_build",
+      "target": "frontend_angular_build_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_browser",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_tsconfig",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_assets",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_styles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_options_styles",
+      "target": "ref_src_styles_css",
+      "relation": "extends",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_angular_architect_build",
+      "target": "frontend_angular_build_configurations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_build_configurations",
+      "target": "frontend_angular_configurations_production",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_configurations_production",
+      "target": "frontend_angular_production_budgets",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_configurations_production",
+      "target": "frontend_angular_production_outputhashing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_build_configurations",
+      "target": "frontend_angular_configurations_development",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_configurations_development",
+      "target": "frontend_angular_development_optimization",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L48",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_configurations_development",
+      "target": "frontend_angular_development_extractlicenses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_configurations_development",
+      "target": "frontend_angular_development_sourcemap",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_architect_build",
+      "target": "frontend_angular_build_defaultconfiguration",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L53",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_frontend_architect",
+      "target": "frontend_angular_architect_serve",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L55",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_architect_serve",
+      "target": "frontend_angular_serve_builder",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_architect_serve",
+      "target": "frontend_angular_serve_configurations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_serve_configurations",
+      "target": "frontend_angular_configurations_production",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_configurations_production",
+      "target": "frontend_angular_production_buildtarget",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_serve_configurations",
+      "target": "frontend_angular_configurations_development",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L61",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_configurations_development",
+      "target": "frontend_angular_development_buildtarget",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_architect_serve",
+      "target": "frontend_angular_serve_defaultconfiguration",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_frontend_architect",
+      "target": "frontend_angular_architect_test",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_angular_architect_test",
+      "target": "frontend_angular_test_builder",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package",
+      "target": "frontend_package_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package",
+      "target": "frontend_package_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package",
+      "target": "frontend_package_scripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_ng",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_start",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_watch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_test",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package",
+      "target": "frontend_package_private",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package",
+      "target": "frontend_package_packagemanager",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package",
+      "target": "frontend_package_dependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_common",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_angular_common",
+      "target": "angular_common",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_compiler",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_angular_compiler",
+      "target": "angular_compiler",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_core",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_angular_core",
+      "target": "angular_core",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_forms",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_angular_forms",
+      "target": "angular_forms",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_platform_browser",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_angular_platform_browser",
+      "target": "angular_platform_browser",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_router",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_angular_router",
+      "target": "angular_router",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_lucide_angular",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_lucide_angular",
+      "target": "lucide_angular",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_rxjs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_rxjs",
+      "target": "rxjs",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_tslib",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_dependencies_tslib",
+      "target": "tslib",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package",
+      "target": "frontend_package_devdependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_angular_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_angular_build",
+      "target": "angular_build",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_angular_cli",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_angular_cli",
+      "target": "angular_cli",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_angular_compiler_cli",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_angular_compiler_cli",
+      "target": "angular_compiler_cli",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_autoprefixer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_autoprefixer",
+      "target": "autoprefixer",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_jsdom",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_jsdom",
+      "target": "jsdom",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_postcss",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_postcss",
+      "target": "postcss",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_prettier",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_prettier",
+      "target": "prettier",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_tailwindcss",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_tailwindcss",
+      "target": "tailwindcss",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_typescript",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_typescript",
+      "target": "typescript",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_vitest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "frontend_package_devdependencies_vitest",
+      "target": "vitest",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "app_api_service",
+      "target": "core",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service",
+      "target": "http",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service",
+      "target": "rxjs",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service",
+      "target": "app_api_service_apiservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_constructor",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_gettasks",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_getworldstate",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_getbots",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_dryrunbot",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_approvebot",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_getsettings",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_updatesettings",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_getauditlogs",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L41",
+      "weight": 1.0
+    },
+    {
+      "source": "app_api_service_apiservice",
+      "target": "app_api_service_apiservice_triggerpurge",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/api.service.ts",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app_config",
+      "target": "core",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.ts",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app_config",
+      "target": "app_app_config_appconfig",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.ts",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app_spec",
+      "target": "testing",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.spec.ts",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app_spec",
+      "target": "app_app",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.spec.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app_spec",
+      "target": "app_app_app",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.spec.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app",
+      "target": "core",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.ts",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app",
+      "target": "dashboard_dashboard",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app",
+      "target": "dashboard_dashboard_dashboardcomponent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "app_app",
+      "target": "app_app_appcomponent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.ts",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard",
+      "target": "core",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard",
+      "target": "common",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard",
+      "target": "forms",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard",
+      "target": "app_api_service",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard",
+      "target": "app_api_service_apiservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard",
+      "target": "lucide_angular",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard",
+      "target": "dashboard_dashboard_dashboardcomponent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_constructor",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_ngoninit",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_ngondestroy",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L77",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_settab",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L81",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_fetchdata",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L86",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_selectbot",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_dryrun",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L128",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_approve",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L137",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_addexclusion",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_removeexclusion",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L155",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_savesettings",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L159",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_triggerpurge",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L168",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_setfallbackdata",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L180",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent",
+      "target": "dashboard_dashboard_dashboardcomponent_setfallbackbots",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L190",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent_ngoninit",
+      "target": "dashboard_dashboard_dashboardcomponent_fetchdata",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent_settab",
+      "target": "dashboard_dashboard_dashboardcomponent_fetchdata",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L83",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main",
+      "target": "platform_browser",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main",
+      "target": "app_app_config",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main",
+      "target": "app_app_config_appconfig",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main",
+      "target": "app_app",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_main",
+      "target": "app_app_appcomponent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "dashboard_dashboard_dashboardcomponent_constructor",
+      "target": "app_api_service_apiservice",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/dashboard/dashboard.ts",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "collectors_openadapt_client_fetch_recent_events",
+      "target": "processing_privacy_should_exclude_event",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/collectors/openadapt_client.py",
+      "source_location": "L91",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_poll_openadapt",
+      "target": "collectors_openadapt_client_fetch_recent_events",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_poll_openadapt",
+      "target": "processing_routing_evaluate_subtasks_for_bots",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_poll_purger",
+      "target": "processing_privacy_purge_expired_raw_data",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_startup_event",
+      "target": "db_memory_store_init_db",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_get_tasks",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_get_bots",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L93",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_dry_run_bot",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L116",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_approve_bot",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L125",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_get_settings",
+      "target": "processing_privacy_get_privacy_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L134",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_update_settings",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L138",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_get_audit_logs",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L154",
+      "weight": 1.0
+    },
+    {
+      "source": "app_main_trigger_purge",
+      "target": "processing_privacy_purge_expired_raw_data",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/main.py",
+      "source_location": "L163",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy_get_privacy_settings",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_privacy_purge_expired_raw_data",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/processing/privacy.py",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_routing_evaluate_subtasks_for_bots",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/processing/routing.py",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_tasksegmentation_handle_boundary",
+      "target": "ai_intent_inference_infer_intent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "processing_segmentation_tasksegmentation_save_task",
+      "target": "db_memory_store_get_connection",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "backend/app/processing/segmentation.py",
+      "source_location": "L61",
+      "weight": 1.0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

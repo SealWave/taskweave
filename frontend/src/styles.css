@@ -1,0 +1,85 @@
+/* Global desktop app styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: #0a0a0f;
+  color: #e2e8f0;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #11111b;
+}
+::-webkit-scrollbar-thumb {
+  background: #525b6b;
+  border: 3px solid #11111b;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
+
+/* Selection */
+::selection {
+  background: #7c3aed44;
+  color: #e2e8f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Shared page wrapper ───────────────────────────────────── */
+/* Keep one reliable page scroller in .main-content; routed content expands
+   naturally so wheel input works across tabs and over their long-form panels. */
+.app-layout .main-content > router-outlet + * {
+  display: block;
+  min-height: 100%;
+  min-width: 0;
+}
+
+/* Keep long routed views on the same scroll surface. Several screens started
+   with viewport-sized split panels; nested scroll boxes made the page scrollbar
+   appear to stop working depending on where the pointer was over the content. */
+.app-layout .main-content .split-view {
+  min-height: 0;
+  height: auto;
+}
+
+.app-layout .main-content .list-panel,
+.app-layout .main-content .list-scroll,
+.app-layout .main-content .detail-scroll,
+.app-layout .main-content .detail-panel {
+  max-height: none;
+  overflow: visible;
+}
+
+.app-layout .main-content .list-panel {
+  min-height: 0;
+}
+
+.view {
+  min-height: 100%;
+  height: auto;
+  overflow: visible;
+  padding: 24px;
+  box-sizing: border-box;
+}

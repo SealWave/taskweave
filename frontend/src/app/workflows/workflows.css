@@ -1,0 +1,10 @@
+.workflows-shell { min-height: 100%; color: #e5e7eb; }
+.workflows-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 24px 26px 12px; }
+.workflows-heading h1 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+.workflows-heading p:not(.eyebrow) { margin: 6px 0 0; color: #9ca3af; font-size: 13px; }
+.eyebrow { color: #a78bfa; font-size: 10px; letter-spacing: .14em; margin: 0 0 6px; }
+.workflow-views { display: flex; gap: 4px; padding: 4px; border: 1px solid #272536; border-radius: 9px; background: #11111a; }
+.workflow-views button { border: 0; border-radius: 6px; padding: 8px 13px; color: #9ca3af; background: transparent; cursor: pointer; }
+.workflow-views button.active { background: #28213b; color: #ddd6fe; }
+.workflow-views button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+@media (max-width: 720px) { .workflows-heading { align-items: stretch; flex-direction: column; padding: 18px; } .workflow-views { width: max-content; max-width: 100%; } }

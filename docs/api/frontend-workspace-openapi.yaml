@@ -1,0 +1,349 @@
+openapi: 3.1.0
+info:
+  title: PCOS Frontend Workspace Additions
+  version: 0.1.0
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+  description: >-
+    Additive local API contract for capture trash and pipeline-scoped planning
+    conversations. Existing /api endpoints and response contracts remain available.
+servers:
+  - url: http://127.0.0.1:8000/api
+    description: Local PCOS backend
+tags:
+  - name: Captures
+    description: Local capture session lifecycle.
+  - name: Pipeline Conversations
+    description: Planning conversation history and live events for one pipeline.
+  - name: Capture Trash
+    description: Restore capture sessions moved into recoverable trash.
+paths:
+  /captures/{capture_id}:
+    parameters:
+      - name: capture_id
+        in: path
+        required: true
+        schema: { type: string, minLength: 16, maxLength: 128 }
+        description: Stable opaque id returned by GET /captures.
+    delete:
+      operationId: trashCapture
+      tags: [Captures]
+      summary: Move a capture session to recoverable trash
+      description: >-
+        Moves capture files only. Derived pipelines, plans, conversations, and bots
+        remain. Conflicts if recording or processing is active.
+      responses:
+        "200":
+          description: Capture moved to trash
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, capture_id, trash_id]
+                properties:
+                  status: { const: trashed }
+                  capture_id: { type: string }
+                  trash_id: { type: string, format: uuid }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/InternalError" }
+  /capture-trash/{trash_id}/restore:
+    parameters:
+      - name: trash_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: restoreCapture
+      tags: [Capture Trash]
+      summary: Restore a capture session from trash
+      responses:
+        "200":
+          description: Capture restored
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, capture_id]
+                properties:
+                  status: { const: restored }
+                  capture_id: { type: string }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "500": { $ref: "#/components/responses/InternalError" }
+  /pipelines/{pipeline_id}/conversations:
+    parameters:
+      - name: pipeline_id
+        in: path
+        required: true
+        schema: { type: string, minLength: 1, maxLength: 128 }
+    get:
+      operationId: listPipelineConversations
+      tags: [Pipeline Conversations]
+      summary: List conversations associated with a pipeline
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+          description: Opaque cursor returned by the previous page.
+      responses:
+        "200":
+          description: Conversation page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Conversation" }
+                  pagination: { $ref: "#/components/schemas/CursorPage" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      operationId: createPipelineConversation
+      tags: [Pipeline Conversations]
+      summary: Start a planning conversation for a pipeline
+      description: >-
+        Starts planning only. It does not launch desktop actions or execute generated code.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                goal:
+                  type: string
+                  maxLength: 2000
+                  description: Optional user-visible refinement of the pipeline goal.
+      responses:
+        "202":
+          description: Planning run accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [conversation_id, pipeline_id, status, stream_url]
+                properties:
+                  conversation_id: { type: string, format: uuid }
+                  pipeline_id: { type: string }
+                  status: { const: running }
+                  stream_url: { type: string }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+  /pipeline-conversations/{conversation_id}/events:
+    parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: listConversationEvents
+      tags: [Pipeline Conversations]
+      summary: Read a page of ordered conversation events
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Event page ordered by sequence
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/ConversationEvent" }
+                  pagination: { $ref: "#/components/schemas/CursorPage" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /pipeline-conversations/{conversation_id}/stream:
+    parameters:
+      - name: conversation_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: streamConversation
+      tags: [Pipeline Conversations]
+      summary: Stream new conversation events
+      responses:
+        "200":
+          description: Server-sent events containing ConversationEvent objects
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /typed-bots/drafts:
+    get:
+      operationId: listTypedBotDrafts
+      tags: [Pipeline Conversations]
+      summary: List typed bot drafts for the Workflows workspace
+      description: >-
+        Draft provenance may identify the pipeline and conversation that produced it.
+        Draft definitions remain separate from the legacy bot script registry.
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Typed bot draft page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/BotDraft" }
+                  pagination: { $ref: "#/components/schemas/CursorPage" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+components:
+  schemas:
+    Conversation:
+      type: object
+      required: [id, pipeline_id, status, created_at, updated_at, token_usage]
+      properties:
+        id: { type: string, format: uuid }
+        pipeline_id: { type: string }
+        plan_id: { type: [string, "null"] }
+        status: { type: string, enum: [queued, running, completed, failed, stopped] }
+        goal: { type: [string, "null"] }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        token_usage: { $ref: "#/components/schemas/TokenUsage" }
+    ConversationEvent:
+      type: object
+      required: [seq, actor, event_type, payload, created_at]
+      properties:
+        seq: { type: integer, minimum: 1 }
+        actor: { type: string }
+        event_type: { type: string, enum: [message, tool_request, tool_result, decision, correction, error, approval, workflow_draft_compiled, agent_start, agent_done, agent_usage, plan_complete, goal] }
+        payload:
+          type: object
+          properties:
+            role: { type: string, enum: [user, assistant, agent, system] }
+            content: { type: string, maxLength: 12000 }
+            agent_name: { type: string }
+            agent: { type: string }
+            summary: { type: string, maxLength: 500 }
+            model: { type: [string, "null"] }
+            call_index: { type: integer, minimum: 1 }
+            input_tokens: { type: [integer, "null"], minimum: 0 }
+            output_tokens: { type: [integer, "null"], minimum: 0 }
+            total_tokens: { type: [integer, "null"], minimum: 0 }
+            usage_available: { type: boolean }
+            duration_ms: { type: integer, minimum: 0 }
+            llm_calls: { type: integer, minimum: 0 }
+            plan_id: { type: [string, "null"] }
+            status: { type: string }
+            text: { type: string, maxLength: 2000 }
+            message: { type: string }
+        created_at: { type: string, format: date-time }
+    BotDraft:
+      type: object
+      required: [id, version, definition, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        definition: { type: object }
+        source_pipeline_id: { type: [string, "null"] }
+        source_conversation_id: { type: [string, "null"] }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    TokenUsage:
+      type: object
+      required: [input_tokens, output_tokens, total_tokens, availability]
+      properties:
+        input_tokens: { type: [integer, "null"], minimum: 0 }
+        output_tokens: { type: [integer, "null"], minimum: 0 }
+        total_tokens: { type: [integer, "null"], minimum: 0 }
+        availability: { type: string, enum: [available, partial, unavailable] }
+        model_calls: { type: integer, minimum: 0 }
+    CursorPage:
+      type: object
+      required: [next_cursor, has_more]
+      properties:
+        next_cursor: { type: [string, "null"] }
+        has_more: { type: boolean }
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: { type: string }
+              message: { type: string }
+  responses:
+    BadRequest:
+      description: Invalid id, cursor, or request data
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    NotFound:
+      description: Resource does not exist
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Conflict:
+      description: Resource is busy or a restore destination conflicts
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    ValidationError:
+      description: Request is syntactically valid but semantically invalid
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    InternalError:
+      description: Unexpected local server error
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    ServiceUnavailable:
+      description: Required local model provider is unavailable
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+x-local-security:
+  description: >-
+    Local desktop API only. This contract does not add remote access or mint a
+    user session. Operations must remain behind the existing PCOS local-origin
+    boundary; owner/session authorization must use the app bootstrap when wired.
+security: []
+x-compatibility:
+  strategy: Additive changes under the existing /api major version. Legacy routes and error envelopes remain unchanged.
+x-rate-limits:
+  planning: At most one active planning conversation per pipeline.
+  pagination: Maximum page size is 100.

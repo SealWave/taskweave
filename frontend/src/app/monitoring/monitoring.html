@@ -1,0 +1,105 @@
+<div class="view">
+  <div class="view-header">
+    <div>
+      <h2 class="page-title">Monitoring</h2>
+      <p class="page-sub">System health, execution metrics, and observability</p>
+    </div>
+    <button class="btn-icon-refresh" (click)="load()">↺ Refresh</button>
+  </div>
+
+  <div class="loading-row" *ngIf="loading()">
+    <span class="spinner"></span> Loading metrics...
+  </div>
+
+  <div *ngIf="!loading()">
+
+    <!-- KPI Row -->
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Pipelines</div>
+        <div class="kpi-value">{{ pipelines().length }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Recent Agent Runs</div>
+        <div class="kpi-value">{{ totalRuns() }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Recent Success Rate</div>
+        <div class="kpi-value success">{{ successRate() }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Failed Runs</div>
+        <div class="kpi-value failed">{{ failedRuns() }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Model Calls (Recent 200)</div>
+        <div class="kpi-value">{{ totalLlmCalls() }}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Automation Plans</div>
+        <div class="kpi-value">{{ plans().length }}</div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="grid-two">
+
+      <!-- Pipeline status breakdown -->
+      <div class="card">
+        <h3 class="card-title">Pipelines by Status</h3>
+        <div *ngFor="let entry of (pipelinesByStatus() | keyvalue)" class="breakdown-row">
+          <span class="breakdown-key badge" [ngClass]="'badge-' + entry.key">{{ entry.key }}</span>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar"
+                 [style.width.%]="(+entry.value / pipelines().length) * 100"></div>
+          </div>
+          <span class="breakdown-count">{{ entry.value }}</span>
+        </div>
+        <p *ngIf="pipelines().length === 0" class="text-dim">No pipelines yet.</p>
+      </div>
+
+      <!-- Agent breakdown -->
+      <div class="card">
+        <h3 class="card-title">Agent Run Breakdown</h3>
+        <div *ngFor="let a of agentBreakdown()" class="breakdown-row">
+          <span class="breakdown-key agent-key">{{ a.name }}</span>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar agent-bar"
+                 [style.width.%]="(a.total / totalRuns()) * 100"></div>
+          </div>
+          <span class="breakdown-count">{{ a.total }} <span class="failed-note" *ngIf="a.failed > 0">({{ a.failed }} failed)</span></span>
+        </div>
+        <p *ngIf="agentBreakdown().length === 0" class="text-dim">No agent runs yet.</p>
+      </div>
+
+    </div>
+
+    <!-- Recent Failures -->
+    <div class="card" *ngIf="recentFailures().length > 0">
+      <h3 class="card-title">Recent Failures</h3>
+      <div *ngFor="let r of recentFailures()" class="failure-row">
+        <span class="failure-agent">{{ r.agent_name }}</span>
+        <span class="failure-time">{{ r.started_at | date:'MMM d, HH:mm' }}</span>
+        <span class="failure-summary">{{ r.output_summary ?? 'No output recorded' }}</span>
+      </div>
+    </div>
+
+    <!-- Audit Log -->
+    <div class="card">
+      <h3 class="card-title">Privacy Audit Log</h3>
+      <div *ngIf="auditLogs().length > 0; else noLogs" class="log-list">
+        <div *ngFor="let log of auditLogs()" class="log-row">
+          <span class="log-action" [ngClass]="log.action === 'DATA_PURGE' ? 'action-purge' : 'action-info'">
+            {{ log.action }}
+          </span>
+          <span class="log-time">{{ log.timestamp | date:'MMM d, HH:mm:ss' }}</span>
+          <span class="log-detail">{{ log.details }}</span>
+        </div>
+      </div>
+      <ng-template #noLogs>
+        <p class="text-dim">No audit events recorded yet.</p>
+      </ng-template>
+    </div>
+
+  </div>
+</div>

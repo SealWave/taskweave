@@ -1,0 +1,107 @@
+<section class="builder-page">
+  <header class="builder-header">
+    <div><p class="eyebrow">CAPTURE → PIPELINE → AGENT</p><h1>Agents &amp; task bots</h1><p class="sub">Build agents from reviewed pipelines, manage their permissions once, and keep task-specific bots grouped with their agent.</p></div>
+    <button class="secondary" (click)="openDesktopAccess()">Open Desktop Access</button>
+  </header>
+
+  <p *ngIf="error()" class="message error">{{ error() }}</p><p *ngIf="success()" class="message success">{{ success() }}</p>
+  <div *ngIf="loading()" class="loading">Loading your pipelines and model profiles…</div>
+  <div *ngIf="!loading()" class="builder-grid">
+    <form class="card" (ngSubmit)="createAgent()">
+      <h2>1. Choose the source pipeline</h2>
+      <label>Expected result text (optional when screen size matches)<input name="expectedResultText" maxlength="200" [ngModel]="expectedResultText" (ngModelChange)="setExpectedResultText($event)" [disabled]="preparingWorkflow()" placeholder="For example: Task added" /></label>
+      <p class="hint">If the current display differs from the capture, enter the complete success line. PCOS keeps the laptop resolution unchanged, scales the recorded pointer ratios to the current display, and checks that line in the final screenshot. Local text recognition must be installed.</p>
+      <label>Pipeline<select name="pipeline" [ngModel]="selectedPipelineId" (ngModelChange)="choosePipeline($event)"><option value="" disabled>Choose a pipeline</option><option *ngFor="let pipeline of pipelines()" [value]="pipeline.id">{{ pipeline.name || pipeline.main_task || pipeline.id }}</option></select></label>
+      <p class="hint" *ngIf="!pipelines().length">No pipeline is ready. Record a capture, then process it in Pipelines.</p><p class="hint" *ngIf="selectedPipelineId && pipelineSteps().length">{{ pipelineSteps().length }} reviewed task-graph step{{ pipelineSteps().length === 1 ? '' : 's' }} will be included as guidance.</p>
+      <p *ngIf="sourcePlanLoading()" class="hint" role="status">Loading the selected planning output…</p>
+      <p *ngIf="sourcePlanError()" class="message error" role="alert">{{ sourcePlanError() }}</p>
+      <section *ngIf="sourcePlan() as plan" class="workflow-preview" aria-label="Planning output used to build agent">
+        <strong>Planning output {{ plan.id }}</strong>
+        <small>Its ordered steps will guide the agent; the published typed workflow still restricts executable actions.</small>
+        <ol><li *ngFor="let step of plan.steps">{{ step.name }} <small>· {{ step.step_type }}</small></li></ol>
+      </section>
+      <div class="typed-workflow">
+        <h3>Safe typed automation</h3>
+        <p class="hint">Compile exact supported capture patterns into permission-bound actions. Pointer actions require a recorded window name; uncertain targets stop for review. Laptop display resolution is left unchanged.</p>
+        <p class="hint" *ngIf="captureHandoff() && preparingWorkflow() && !workflowDraft()">Preparing the workflow from this capture. You’ll review it before publishing or running anything.</p>
+        <button type="button" class="secondary" [disabled]="!selectedPipelineId || preparingWorkflow()" (click)="prepareTypedWorkflow()">{{ preparingWorkflow() ? 'Preparing…' : 'Prepare typed workflow' }}</button>
+        <div *ngIf="workflowDraft() as draft" class="workflow-preview">
+          <strong>{{ draft.document.name }}</strong>
+          <small *ngIf="draft.document.provenance['execution_screen_geometry']">Execution screen target: {{ executionScreenGeometryLabel() }} · laptop display mode unchanged</small>
+          <p class="hint" *ngIf="draft.document.desktop_outcome as outcome">Final check: a complete visible line must match “{{ outcome.expected_text }}”. This checks the visible text, not hidden application state.</p>
+          <div *ngFor="let step of draft.document.steps" class="workflow-step" [class.manual]="step.kind === 'stop'">
+            <span>{{ step.name || step.id }}</span><code>{{ step.kind }}</code>
+            <small *ngIf="step.desktop_action">{{ step.desktop_action.operation }}<ng-container *ngIf="step.desktop_action.application"> · {{ step.desktop_action.application }}</ng-container></small>
+            <small *ngIf="step.target_window_geometry as targetWindow">Target window: {{ targetWindow.title }} · captured at {{ targetWindow.left }}, {{ targetWindow.top }} · {{ targetWindow.width }}×{{ targetWindow.height }}</small>
+            <small *ngIf="step.desktop_action?.operation === 'mouse_scroll'">Target {{ (step.desktop_action?.x_ratio || 0) * 100 | number:'1.0-0' }}%, {{ (step.desktop_action?.y_ratio || 0) * 100 | number:'1.0-0' }}% · delta {{ step.desktop_action?.delta_x || 0 }}, {{ step.desktop_action?.delta_y || 0 }}</small>
+            <small *ngIf="step.desktop_action?.operation === 'mouse_drag'">{{ step.desktop_action?.button }} drag from {{ (step.desktop_action?.x_ratio || 0) * 100 | number:'1.0-0' }}%, {{ (step.desktop_action?.y_ratio || 0) * 100 | number:'1.0-0' }}% to {{ (step.desktop_action?.end_x_ratio || 0) * 100 | number:'1.0-0' }}%, {{ (step.desktop_action?.end_y_ratio || 0) * 100 | number:'1.0-0' }}%</small>
+            <small *ngIf="step.browser_action">{{ step.browser_action.operation }} · {{ step.browser_action.domain }}</small>
+          </div>
+          <p *ngIf="hasManualStops()" class="workflow-warning">This capture contains unsupported actions. Review and edit them before publishing.</p>
+          <button type="button" class="secondary" [disabled]="hasManualStops() || preparingWorkflow() || !!workflowRevision()" (click)="publishTypedWorkflow()">{{ workflowRevision() ? 'Published revision ' + workflowRevision()!.revision_number : 'Review complete — publish typed workflow' }}</button>
+          <div *ngIf="workflowRevision() && hasBrowserActions()" class="workflow-warning">
+            <p>Browser permissions are reviewed separately from desktop mouse, keyboard, and screen permissions.</p>
+            <button type="button" class="secondary" (click)="openBrowserReview()">Review browser permissions and run</button>
+          </div>
+        </div>
+      </div>
+      <h2>2. Choose a model profile</h2>
+      <label>Profile<select name="profile" [(ngModel)]="selectedProfileId" (ngModelChange)="profileConnection.set(null); profileConnectionError.set('')"><option value="" disabled>Choose a profile</option><option *ngFor="let profile of profiles()" [value]="profile.id">{{ profile.name }} · {{ profile.model }}</option></select></label>
+      <button type="button" class="secondary profile-test" [disabled]="!selectedProfileId || testingProfile()" (click)="testSelectedProfile()">{{ testingProfile() ? 'Checking model…' : 'Test connection & discover models' }}</button>
+      <div *ngIf="profileConnection() as connection" class="connection connected">
+        <strong>Connected to {{ connection.provider }}</strong>
+        <span>{{ connection.models.length }} model{{ connection.models.length === 1 ? '' : 's' }} discovered.</span>
+        <span *ngIf="connection.generation_verified === true">Gemini generation verified in {{ connection.generation_latency_ms }} ms.</span>
+        <span *ngIf="connection.generation_verified === null && connection.provider === 'gemini'" class="warning">Gemini generation was not checked.</span>
+        <span *ngIf="connection.model_loaded === true">Configured model <code>{{ connection.configured_model }}</code> is loaded and available.</span>
+        <span *ngIf="connection.model_loaded === false" class="warning">Configured model <code>{{ connection.configured_model }}</code> is installed but not loaded. Load it in LM Studio before running.</span>
+        <span *ngIf="connection.model_loaded === null && connection.model_available">Configured model <code>{{ connection.configured_model }}</code> is available.</span>
+        <span *ngIf="!connection.model_available" class="warning">Configured model <code>{{ connection.configured_model }}</code> was not reported by the server.</span>
+        <small *ngIf="connection.models.length">Available: {{ connection.models.join(', ') }}</small>
+        <small *ngFor="let detail of connection.model_details">
+          {{ detail.id }} ·
+          <ng-container *ngIf="detail.state === 'loaded'">active context {{ detail.loaded_context_length || detail.context_length || 'not reported' }}<ng-container *ngIf="detail.max_context_length"> · model maximum {{ detail.max_context_length }}</ng-container></ng-container>
+          <ng-container *ngIf="detail.state && detail.state !== 'loaded'">{{ detail.state }}<ng-container *ngIf="detail.max_context_length"> · model maximum {{ detail.max_context_length }}</ng-container></ng-container>
+          <ng-container *ngIf="!detail.state">input context {{ detail.context_length || 'not reported' }}<ng-container *ngIf="detail.max_context_length"> · model maximum {{ detail.max_context_length }}</ng-container></ng-container>
+          <ng-container *ngIf="detail.tier"> · {{ detail.tier }}</ng-container>
+        </small>
+      </div>
+      <div *ngIf="profileConnectionError()" class="connection disconnected"><strong>Connection failed</strong><span>{{ profileConnectionError() }}</span><small>For Gemini, check the key and free-tier quota. For LM Studio, start its local server and confirm the endpoint ends in <code>/v1</code>.</small></div>
+      <button type="button" class="text-button" (click)="showProfileForm = !showProfileForm">{{ showProfileForm ? 'Hide profile form' : '+ Add AI model profile' }}</button>
+      <div *ngIf="showProfileForm" class="profile-form">
+        <label>Provider<select name="profileProvider" [ngModel]="profileProvider" (ngModelChange)="setProfileProvider($event)"><option value="lm_studio">LM Studio · local</option><option value="gemini">Gemini · free-tier models</option></select></label>
+        <label>Name<input name="profileName" [(ngModel)]="profileName" /></label>
+        <ng-container *ngIf="profileProvider === 'gemini'; else localProfileFields">
+          <label>Gemini free-tier model<select name="profileModel" [(ngModel)]="profileModel" [disabled]="geminiModelsLoading() || !geminiModels().length"><option value="" disabled>{{ geminiModelsLoading() ? 'Loading available models…' : 'Choose an available model' }}</option><option *ngFor="let model of geminiModels()" [value]="model.id">{{ model.id }} · {{ model.context_length | number }} input tokens</option></select></label>
+          <small *ngIf="geminiModelsLoading()" role="status">Checking the models available to the saved Gemini key…</small>
+          <small>Use the API key saved in Settings. Gemini profiles are restricted to these free-tier models.</small>
+        </ng-container>
+        <ng-template #localProfileFields><label>LM Studio model<input name="profileModel" [(ngModel)]="profileModel" placeholder="e.g. qwen3" /></label><label>Endpoint<input name="profileUrl" [(ngModel)]="profileUrl" /></label></ng-template>
+        <button type="button" class="secondary" [disabled]="saving() || !profileName.trim() || !profileModel.trim()" (click)="createProfile()">Save profile</button>
+      </div>
+      <h2>3. Define the goal</h2>
+      <label>Agent name<input name="agentName" [(ngModel)]="agentName" placeholder="Monthly report agent" /></label>
+      <label>Goal<textarea name="agentGoal" rows="4" [(ngModel)]="agentGoal" placeholder="What should this agent achieve?"></textarea></label>
+      <div class="safety"><strong>Agent permissions are managed per agent.</strong><span>After creation, review each required permission in that agent’s card. Accepted permissions remain active until you revoke them.</span></div>
+      <p class="hint" *ngIf="!workflowRevision()">Create is enabled after you prepare and publish a reviewed typed workflow. This binds the agent’s desktop actions to the pipeline revision.</p>
+      <button class="primary" type="submit" [disabled]="saving() || !pipelines().length || !profiles().length || !workflowRevision() || sourcePlanLoading() || !!sourcePlanError()">{{ saving() ? 'Creating agent…' : 'Create permissioned agent' }}</button>
+    </form>
+    <aside class="card overview"><h2>Run an agent</h2><label>Agent<select name="runAgent" [(ngModel)]="selectedAgentId"><option value="" disabled>Choose a saved agent</option><option *ngFor="let agent of agents()" [value]="agent.id">{{ agent.name }}</option></select></label><label>Goal for this run<textarea name="runPrompt" rows="4" [(ngModel)]="runPrompt" placeholder="State what this agent should do now."></textarea></label><div class="safety run-safety"><strong>Saved agent permissions apply to every run.</strong><span>Review and accept or deny permissions inside the agent below. No repeated approval is needed for permissions you have accepted.</span></div><button type="button" class="primary" [disabled]="running() || !agents().length || !selectedAgentId || !runPrompt.trim()" (click)="runAgent()">{{ running() ? 'Agent is running…' : 'Run agent' }}</button><h2>Agents and their task bots</h2><p class="hint" *ngIf="!agents().length">No agents yet.</p><article *ngFor="let agent of agents()" class="agent-row"><div class="agent-title"><strong>{{ agent.name }}</strong><span>{{ pipelineLabelForAgent(agent) }} · {{ taskLabel(agent) }} · Revision {{ agent.revision }} · {{ agent.allowed_tools.join(', ') || 'no tools' }}</span><small *ngIf="agent.source_plan_id">Plan {{ agent.source_plan_id }} · Conversation {{ agent.source_conversation_id }}</small></div><section class="agent-permissions"><h3>Required permissions</h3><p class="hint" *ngIf="!agentPermissions()[agent.id]?.permissions?.length">No desktop permissions are required by this published workflow.</p><div *ngFor="let permission of agentPermissions()[agent.id]?.permissions" class="permission-row"><div class="permission-description"><strong>{{ permissionLabel(permission) }}</strong><span>{{ permission.capability }} · used {{ permission.use_count }} time{{ permission.use_count === 1 ? '' : 's' }}</span><small *ngIf="permission.last_used_at">Last used {{ permission.last_used_at | date:'medium' }}</small></div><span class="permission-state" [class.allowed]="permission.decision === 'allowed'" [class.denied]="permission.decision === 'denied'">{{ permission.decision === 'allowed' ? 'Accepted · persists until revoked' : permission.decision === 'denied' ? 'Denied' : 'Needs a decision' }}</span><div class="permission-actions"><button type="button" class="permission-allow" [disabled]="permissionBusy()[agent.id + ':' + permission.action_sha256] || permission.decision === 'allowed'" (click)="setAgentPermission(agent, permission, 'allowed')">Allow</button><button type="button" class="permission-deny" [disabled]="permissionBusy()[agent.id + ':' + permission.action_sha256] || permission.decision === 'denied'" (click)="setAgentPermission(agent, permission, 'denied')">Deny</button><button type="button" *ngIf="permission.decision !== 'not_configured'" [disabled]="permissionBusy()[agent.id + ':' + permission.action_sha256]" (click)="setAgentPermission(agent, permission, 'not_configured')">Reset</button></div></div><div class="agent-session"><div><strong>Temporary broad desktop session</strong><span *ngIf="agentPermissions()[agent.id]?.unrestricted_session?.status === 'active'">Active until {{ agentPermissions()[agent.id]?.unrestricted_session?.expires_at | date:'shortTime' }}</span><span *ngIf="agentPermissions()[agent.id]?.unrestricted_session?.status !== 'active'">Inactive · allows supported desktop actions for Firefox for five minutes</span></div><button type="button" class="permission-danger" *ngIf="agentPermissions()[agent.id]?.unrestricted_session?.status === 'active'" [disabled]="permissionBusy()[agent.id + ':unrestricted']" (click)="setAgentUnrestrictedSession(agent, false)">Revoke now</button><button type="button" class="permission-danger" *ngIf="agentPermissions()[agent.id]?.unrestricted_session?.status !== 'active'" [disabled]="permissionBusy()[agent.id + ':unrestricted']" (click)="setAgentUnrestrictedSession(agent, true)">Enable for 5 minutes</button></div><section class="agent-task-bots"><h3>Task-specific bots</h3><p class="hint" *ngIf="!botsForAgent(agent).length">No task bots are linked to this agent’s source pipeline yet.</p><div class="task-bot-row" *ngFor="let bot of botsForAgent(agent)"><strong>{{ bot.definition.name || 'Unnamed task bot' }}</strong><span>{{ bot.definition.description || 'Capture-derived task bot' }} · {{ bot.source_task_node_id ? (taskLabels()[agent.source_pipeline_id + ':' + bot.source_task_node_id] || 'Task details unavailable') : 'Pipeline-wide' }} · Draft v{{ bot.version }}</span></div></section></section></article></aside>
+    <section *ngIf="lastRun() as run" class="run-result" [class.unverified]="run.status === 'unknown_outcome'" aria-live="polite">
+      <div class="run-result-heading"><h2>{{ formatRunStatus(run.status) }}</h2><code>{{ run.run_id }}</code></div>
+      <p *ngIf="run.error">{{ run.error }}</p>
+      <p *ngIf="run.execution?.agent?.source_pipeline_id">Source pipeline <code>{{ run.execution?.agent?.source_pipeline_id }}</code><span *ngIf="run.execution?.agent?.source_capture_session_id"> · capture <code>{{ run.execution?.agent?.source_capture_session_id }}</code></span><span *ngIf="run.execution?.agent?.source_plan_id"> · plan <code>{{ run.execution?.agent?.source_plan_id }}</code></span></p>
+      <p *ngIf="run.goal_verification !== undefined">Independent outcome check: {{ run.goal_verification | json }}</p>
+      <pre *ngIf="run.result !== undefined">{{ run.result | json }}</pre>
+      <details *ngIf="run.desktop_actions?.length">
+        <summary>Desktop action record ({{ run.desktop_actions.length }})</summary>
+        <ol><li *ngFor="let action of run.desktop_actions">{{ action | json }}</li></ol>
+      </details>
+      <details *ngIf="run.events?.length">
+        <summary>Run and permission timeline ({{ run.events.length }})</summary>
+        <ol><li *ngFor="let event of run.events"><strong>{{ event.operation || event.event || 'Run event' }}</strong><span *ngIf="event.decision"> · {{ event.decision }}</span><span *ngIf="event.capability"> · {{ event.capability }}</span><code *ngIf="event.request_id"> · request {{ event.request_id }}</code></li></ol>
+      </details>
+    </section>
+    <button *ngIf="running()" type="button" class="secondary" (click)="stopAgent()">Stop active agent run</button>
+  </div>
+</section>

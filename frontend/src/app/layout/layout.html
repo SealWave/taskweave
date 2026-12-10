@@ -1,0 +1,51 @@
+<div class="app-layout">
+
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <span class="app-icon">◈</span>
+      <span class="app-name">PCOS</span>
+      <span class="app-version">Personal Cognitive Operating System</span>
+    </div>
+    <div class="titlebar-right">
+      <div class="backend-status" [class.online]="backendStatus() === 'online'" [class.offline]="backendStatus() === 'offline'">
+        <span class="status-dot"></span>
+        {{ backendStatus() === 'online' ? 'Backend' : backendStatus() === 'offline' ? 'Backend Offline' : 'Checking...' }}
+      </div>
+      <div class="backend-status" [class.online]="lmStatus() === 'online'" [class.offline]="lmStatus() === 'offline'"
+           [title]="aiModelName() ? aiProviderName() + ' · ' + aiModelName() : aiProviderName()">
+        <span class="status-dot"></span>
+        {{ lmStatus() === 'online' ? aiProviderName() : lmStatus() === 'offline' ? aiProviderName() + ' Offline' : 'Checking AI...' }}
+      </div>
+      <button class="emergency-stop" type="button" (click)="emergencyStop()"
+              [disabled]="stoppingAll()" aria-label="Emergency stop all PCOS runs"
+              title="Immediately stop all active agents, workflows, browsers, and desktop control">■</button>
+      <button class="btn-icon" (click)="refresh()" [class.spinning]="refreshing()" title="Refresh">↺</button>
+    </div>
+  </div>
+
+  <!-- Sidebar + Content -->
+  <div class="app-body">
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="sidebar-section">
+        <div *ngFor="let tab of tabs">
+          <a [routerLink]="tab.path"
+             routerLinkActive="active"
+             class="sidebar-item">
+            <span class="sidebar-icon">{{ tab.icon }}</span>
+            <span class="sidebar-label">{{ tab.label }}</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" tabindex="0" aria-label="Page content">
+      <router-outlet />
+    </main>
+
+  </div>
+</div>
+<div *ngIf="stopNotice()" class="stop-notice" role="status">{{ stopNotice() }}</div>

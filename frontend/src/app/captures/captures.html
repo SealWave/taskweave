@@ -1,0 +1,250 @@
+<div class="captures-page">
+
+  <!-- ── Top bar ──────────────────────────────────────────────────────────── -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <h2>Capture Sessions</h2>
+      <p>Record your desktop workflow and process it into an automation pipeline</p>
+    </div>
+  </div>
+
+  <div class="status-toast" role="status" *ngFor="let undo of trashUndo()">
+    <span>“{{ undo.sessionId }}” moved to recoverable trash. Existing pipelines and history were kept.</span>
+    <button type="button" class="btn-refresh" (click)="undoTrash(undo.trashId)">Undo</button>
+  </div>
+  <div class="status-toast" role="alert" *ngIf="deleteError()">{{ deleteError() }}</div>
+  
+  <!-- Wayland Warning -->
+  <div class="wayland-warning" *ngIf="showWaylandWarning()" style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 12px 0; display: flex; gap: 12px; align-items: flex-start;">
+    <div style="font-size: 20px;">⚠️</div>
+    <div>
+      <strong>Wayland Detected</strong>
+      <p style="margin: 4px 0 0; font-size: 14px;">Recording on Wayland requires permission (password prompt). Alternatively, switch to X11 session for seamless recording.</p>
+    </div>
+  </div>
+
+  <!-- Wayland Warning -->
+  <div class="wayland-warning" *ngIf="showWaylandWarning()" style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 12px 0; display: flex; gap: 12px; align-items: flex-start;">
+    <div style="font-size: 20px;">⚠️</div>
+    <div>
+      <strong>Wayland Detected</strong>
+      <p style="margin: 4px 0 0; font-size: 14px;">Recording on Wayland requires permission (password prompt). Alternatively, switch to X11 session for seamless recording.</p>
+    </div>
+  </div>
+
+  <!-- ── Record card ───────────────────────────────────────────────────────── -->
+  <div class="record-card">
+    <div class="record-card-inner">
+      <div class="record-label-col">
+        <span class="record-label">New Recording</span>
+      </div>
+
+      <input
+        class="task-input"
+        type="text"
+        [(ngModel)]="taskDescription"
+        placeholder="What task are you recording? (e.g. Export monthly report)"
+        [disabled]="isRecording()"
+      />
+
+      <div class="record-controls">
+        <button
+          class="btn-record"
+          (click)="startRecording()"
+          [disabled]="isRecording()">
+          <span class="rec-dot"></span>
+          Start
+        </button>
+        <button
+          class="btn-record-stop"
+          (click)="stopRecording()"
+          [disabled]="!isRecording()">
+          ■ Stop
+        </button>
+      </div>
+    </div>
+
+    <!-- Live indicator -->
+    <div class="recording-indicator" *ngIf="isRecording()">
+      <span class="pulse-dot"></span>
+      <span class="rec-timer">{{ formatTimer(recordingElapsed()) }}</span>
+      <span class="rec-hint">Recording in progress — perform your task, then click Stop</span>
+    </div>
+
+    <!-- Status message -->
+    <div class="status-toast" *ngIf="recordingStatus() && !isRecording()">
+      {{ recordingStatus() }}
+    </div>
+  </div>
+
+  <!-- ── Body ──────────────────────────────────────────────────────────────── -->
+  <div class="captures-body">
+
+    <!-- Capture list -->
+    <div class="captures-list">
+      <div class="list-toolbar">
+        <span class="list-count">
+          {{ loading() ? '…' : captures().length + ' session' + (captures().length === 1 ? '' : 's') }}
+        </span>
+        <button class="btn-refresh" (click)="loadCaptures()">↺ Refresh</button>
+      </div>
+
+      <div class="list-scroll">
+
+        <!-- Loading -->
+        <div class="state-center" *ngIf="loading()">
+          <div class="spinner-ring"></div>
+          <span class="state-sub">Loading captures…</span>
+        </div>
+
+        <div class="state-center" *ngIf="loadError()">
+          <span class="state-icon">⚠</span>
+          <span class="state-title">{{ loadError() }}</span>
+          <button class="btn-refresh" (click)="loadCaptures()">Retry</button>
+        </div>
+
+        <!-- Empty -->
+        <div class="state-center" *ngIf="!loading() && !loadError() && captures().length === 0">
+          <span class="state-icon">📹</span>
+          <span class="state-title">No captures yet</span>
+          <span class="state-sub">Press Start to record your first session,<br>or run OpenAdapt externally.</span>
+        </div>
+
+        <!-- Session rows -->
+        <div
+          *ngFor="let c of captures()"
+          class="session-row"
+          [class.active]="selectedSession()?.session_id === c.session_id"
+          role="button" tabindex="0" [attr.aria-label]="'Select capture ' + sessionLabel(c)"
+          (click)="selectSession(c)" (keydown)="onSessionKey($event, c)">
+
+          <div class="session-icon" [class.processed]="c.status === 'processed'" [class.unprocessed]="c.status !== 'processed'">
+            {{ c.status === 'processed' ? '✓' : '📹' }}
+          </div>
+
+          <div class="session-info">
+            <!-- Primary label: task description or session_id -->
+            <div class="session-name task-description-primary" [title]="sessionLabel(c)">
+              {{ sessionLabel(c) }}
+            </div>
+            <!-- Sub label: show session_id when task_description is present -->
+            <div class="session-id-sub task-description-sub" *ngIf="c.task_description?.trim()" [title]="c.session_id">
+              {{ c.session_id }}
+            </div>
+            <div class="session-meta">
+              <span>{{ formatEventCount(c.event_count) }}</span>
+              <span *ngIf="c.start_time">· {{ formatDate(c.start_time) }}</span>
+              <span class="session-badge" [class.processed]="c.status === 'processed'" [class.unprocessed]="c.status !== 'processed'">
+                {{ c.ingestion_status?.status === 'retrying' ? 'waiting for model' : c.status }}
+              </span>
+            </div>
+            <small class="ingestion-warning" *ngIf="c.ingestion_status?.status === 'retrying'">
+              {{ c.ingestion_status.message }}
+            </small>
+          </div>
+
+          <button
+            class="btn-process-sm"
+            (click)="$event.stopPropagation(); continueToAgent(c)"
+            [disabled]="isProcessing(c.session_id) || (c.status === 'processed' && !c.pipeline_id)"
+            [title]="c.pipeline_id ? 'Create an agent from this pipeline' : 'Process into a pipeline and continue to agent creation'">
+            <span *ngIf="isProcessing(c.session_id)" class="spinner-ring spinner-sm"></span>
+            <span *ngIf="!isProcessing(c.session_id)">{{ c.pipeline_id ? 'Build agent' : 'Process & build' }}</span>
+          </button>
+
+          <span class="processed-check" *ngIf="c.status === 'processed' && !c.pipeline_id" title="Processed pipeline link unavailable">✓</span>
+          <button type="button" class="btn-delete-capture" [disabled]="deleting()[c.session_id] || isProcessing(c.session_id) || isActiveRecording(c)"
+            [attr.aria-label]="'Move capture ' + sessionLabel(c) + ' to trash'"
+            (click)="$event.stopPropagation(); trashSession(c)">
+            {{ isActiveRecording(c) ? 'Recording…' : deleting()[c.session_id] ? 'Moving…' : 'Delete' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Detail panel -->
+    <div class="detail-panel">
+
+      <!-- Empty state -->
+      <div class="detail-empty" *ngIf="!selectedSession()">
+        <span class="state-icon">📹</span>
+        <span class="state-title">Select a session</span>
+        <span class="state-sub">Click a capture on the left to view its details<br>or process it into a pipeline.</span>
+      </div>
+
+      <!-- Session detail -->
+      <ng-container *ngIf="selectedSession() as session">
+
+        <div class="detail-header">
+          <div class="detail-header-text">
+            <h3 class="detail-task-description" *ngIf="session.task_description?.trim()" [title]="session.task_description">
+              {{ session.task_description }}
+            </h3>
+            <h3 *ngIf="!session.task_description?.trim()" [title]="session.session_id">
+              {{ session.session_id }}
+            </h3>
+          </div>
+          <button class="btn-close" (click)="clearSelection()" title="Close">✕</button>
+        </div>
+
+        <div class="detail-scroll">
+
+          <!-- Stat grid -->
+          <div class="detail-grid">
+            <div class="detail-card">
+              <div class="detail-card-label">Events Recorded</div>
+              <div class="detail-card-value big">{{ session.event_count }}</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">Status</div>
+              <div class="detail-card-value">
+                <span class="status-pill" [class.processed]="session.status === 'processed'" [class.unprocessed]="session.status !== 'processed'">
+                  <span class="status-pill-dot"></span>
+                  {{ session.status }}
+                </span>
+              </div>
+            </div>
+            <div class="detail-card" *ngIf="session.start_time">
+              <div class="detail-card-label">Recorded At</div>
+              <div class="detail-card-value">{{ formatDate(session.start_time) }}</div>
+            </div>
+            <div class="detail-card" *ngIf="session.modified_at">
+              <div class="detail-card-label">Last Modified</div>
+              <div class="detail-card-value">{{ formatModified(session.modified_at) }}</div>
+            </div>
+            <div class="detail-card full-width" *ngIf="session.task_description?.trim()">
+              <div class="detail-card-label">Task Description</div>
+              <div class="detail-card-value">{{ session.task_description }}</div>
+            </div>
+            <div class="detail-card full-width ingestion-retry-card" *ngIf="session.ingestion_status?.status === 'retrying'">
+              <div class="detail-card-label">Automatic retry · attempt {{ session.ingestion_status.attempts }}</div>
+              <div class="detail-card-value">{{ session.ingestion_status.message }}</div>
+            </div>
+            <div class="detail-card full-width">
+              <div class="detail-card-label">Session ID</div>
+              <div class="detail-card-value mono">{{ session.session_id }}</div>
+            </div>
+          </div>
+
+          <!-- State guidance; processing remains a single row-level action. -->
+          <div class="process-section">
+            <h4>{{ session.status === 'processed' ? 'Pipeline already created' : 'Ready to process' }}</h4>
+            <p *ngIf="session.status !== 'processed'">
+              Run AI annotation to segment this recording into subtasks and build an automation pipeline.
+              Process &amp; build continues directly to agent creation. LM Studio must be running with a model loaded.
+            </p>
+            <p *ngIf="session.status === 'processed'">
+              This session has already been processed into a pipeline.
+            </p>
+            <button type="button" class="btn-process-main" *ngIf="session.pipeline_id"
+              (click)="continueToAgent(session)">Create desktop agent</button>
+          </div>
+
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+
+</div>

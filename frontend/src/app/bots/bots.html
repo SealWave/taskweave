@@ -1,0 +1,115 @@
+<div class="view">
+  <div class="view-header">
+    <div>
+      <h2 class="page-title">Bot library</h2>
+      <p class="page-sub">Review typed workflow drafts and older script records. Listing a bot does not mean it is approved to run.</p>
+    </div>
+    <button class="btn-icon-refresh" (click)="load()" title="Refresh">↺ Refresh</button>
+  </div>
+
+  <section class="typed-drafts" aria-labelledby="typed-drafts-title">
+    <div class="section-heading"><div><h3 id="typed-drafts-title">Typed bot drafts</h3><p>Structured definitions saved for review; these are not executable bots.</p></div><span>{{ filteredDrafts().length }} drafts</span></div>
+    <div class="draft-grid" *ngIf="filteredDrafts().length; else noDrafts">
+      <article class="draft-card" *ngFor="let draft of filteredDrafts()">
+        <div class="item-top"><span class="item-title">{{ draft.definition.name }}</span><span class="badge badge-draft">Draft · v{{ draft.version }}</span></div>
+        <p class="item-sub">{{ draft.definition.description }}</p>
+        <div class="item-meta"><span>Updated {{ draft.updated_at | date:'mediumDate' }}</span>
+          <span *ngIf="draft.source_pipeline_id">Pipeline {{ draft.source_pipeline_id.slice(0,8) }}</span>
+          <span *ngIf="draft.source_task_node_id">Recorded task {{ draft.source_task_node_id }}</span>
+        </div>
+        <section class="bot-permissions"><strong>Permissions this bot would require</strong>
+          <span *ngFor="let permission of draftPermissions()[draft.id]?.desktop">{{ permission }}</span>
+          <span *ngFor="let permission of draftPermissions()[draft.id]?.browser">Browser · {{ permission }}</span>
+          <span *ngIf="!draftPermissions()[draft.id]">Reading permission requirements…</span>
+          <small>Bot drafts do not run by themselves. Create an agent for this task to manage its permissions and run it.</small>
+        </section>
+        <button type="button" class="secondary" *ngIf="canCreateTaskAgent(draft)" (click)="createTaskAgent(draft)">Create agent for this task</button>
+      </article>
+    </div>
+    <ng-template #noDrafts><p class="empty-sub">No typed drafts yet.</p></ng-template>
+  </section>
+
+  <h3 class="legacy-heading">Legacy script records <span>Historical records only · execution is not available here</span></h3>
+  <input class="search-input" [ngModel]="searchText()" (ngModelChange)="searchText.set($event)"
+         placeholder="Search bot records by name, description or target app…" />
+
+  <div class="loading-row" *ngIf="loading()">
+    <span class="spinner"></span> Loading bot registry...
+  </div>
+
+  <div class="split-view" *ngIf="!loading()">
+    <!-- Bot List -->
+    <div class="list-panel">
+      <div *ngIf="filtered().length === 0" class="empty-state">
+        <div class="empty-icon">⚙</div>
+        <p>No bots registered yet.</p>
+        <p class="empty-sub">No legacy script records. New planning runs appear above as typed drafts.</p>
+      </div>
+
+      <div *ngFor="let b of filtered()" class="list-item"
+           role="button" tabindex="0"
+           [class.selected]="selected()?.name === b.name"
+           (click)="select(b)" (keydown)="activateBotRow($event, b)">
+        <div class="item-top">
+          <span class="item-title">{{ b.name }}</span>
+          <span class="badge" [ngClass]="b.status === 'active' ? 'badge-ready' : 'badge-raw'">
+            {{ b.status ?? 'active' }}
+          </span>
+        </div>
+        <p class="item-sub">{{ b.description ?? 'No description' }}</p>
+        <div class="item-meta">
+          <span *ngIf="b.target_app">App: {{ b.target_app }}</span>
+          <span>Runs: {{ b.run_count ?? 0 }}</span>
+          <span>Success: {{ successRate(b) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="detail-panel" *ngIf="selected(); else noSel">
+      <div class="detail-header">
+        <h3 class="detail-title">{{ selected()!.name }}</h3>
+        <button class="btn-ghost" (click)="clear()">✕</button>
+      </div>
+
+      <div class="detail-section">
+        <label class="field-label">Description</label>
+        <p class="field-value">{{ selected()!.description ?? 'No description provided' }}</p>
+      </div>
+
+      <div class="detail-section">
+        <label class="field-label">Target App</label>
+        <p class="field-value">{{ selected()!.target_app ?? 'N/A' }}</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Runs</div>
+          <div class="stat-value">{{ selected()!.run_count ?? 0 }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Success Rate</div>
+          <div class="stat-value success">{{ successRate(selected()!) }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Last Run</div>
+          <div class="stat-value">{{ selected()!.last_run_at ? (selected()!.last_run_at | date:'short') : 'Never' }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Status</div>
+          <div class="stat-value" [style.color]="selected()!.status === 'active' ? '#34d399' : '#f59e0b'">
+            {{ selected()!.status ?? 'active' }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <ng-template #noSel>
+      <div class="detail-panel detail-empty">
+        <div class="empty-icon">⚙</div>
+        <p>Select a bot to view details</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

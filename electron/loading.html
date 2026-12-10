@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCOS — Starting</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      background: #0d1117;
+      color: #e6edf3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, monospace;
+      font-size: 14px;
+      user-select: none;
+    }
+    .logo { font-size: 48px; margin-bottom: 20px; opacity: 0.9; }
+    .app-name { font-size: 18px; font-weight: 600; letter-spacing: 0.05em; }
+    .status { color: #8b949e; margin-top: 10px; font-size: 13px; }
+    .dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      background: #58a6ff;
+      border-radius: 50%;
+      margin-left: 6px;
+      animation: pulse 1.2s ease-in-out infinite;
+      vertical-align: middle;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.3; transform: scale(0.7); }
+    }
+    .log {
+      margin-top: 24px;
+      color: #484f58;
+      font-size: 11px;
+      font-family: monospace;
+      max-width: 480px;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">◈</div>
+  <div class="app-name">PCOS <span class="dot"></span></div>
+  <div class="status">Starting backend...</div>
+  <div class="log" id="log"></div>
+  <script>
+    // Receive log lines from main process via ipcRenderer
+    if (typeof window !== 'undefined') {
+      window.addEventListener('pcos-log', e => {
+        const el = document.getElementById('log');
+        if (el) el.textContent = e.detail;
+      });
+    }
+  </script>
+</body>
+</html>

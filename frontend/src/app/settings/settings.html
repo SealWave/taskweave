@@ -1,0 +1,174 @@
+<div class="view">
+  <h2 class="page-title">Settings</h2>
+  <p class="page-sub">Configure AI agent environment, privacy policy, and data retention</p>
+
+  <div class="settings-grid">
+
+    <!-- AI Agent Environment -->
+    <div class="settings-card">
+      <div class="card-header">
+        <div class="card-icon">◈</div>
+        <div>
+          <h3 class="card-title">AI Agent Environment</h3>
+          <p class="card-sub">Choose which provider powers planning, capture processing, and AI agents</p>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="ai-provider">AI Provider</label>
+        <select id="ai-provider" class="field-input" [ngModel]="aiProvider()"
+                (ngModelChange)="aiProvider.set($event)">
+          <option value="lm_studio">LM Studio (local)</option>
+          <option value="gemini">Google Gemini (free-tier models only)</option>
+        </select>
+      </div>
+
+      <ng-container *ngIf="aiProvider() === 'gemini'; else localModelSettings">
+        <div class="field-group">
+          <label class="field-label" for="gemini-model">Gemini Model</label>
+          <select id="gemini-model" class="field-input" [ngModel]="geminiModel()"
+                  (ngModelChange)="geminiModel.set($event)">
+            <option *ngFor="let model of providerStatus()?.model_details ?? []" [value]="model.id">
+              {{ model.id }} · {{ model.tier || 'free tier' }} ·
+              {{ model.context_length ? ((model.context_length | number) + ' input context') : 'context limit unavailable' }}
+            </option>
+          </select>
+          <p class="field-hint" *ngIf="!providerStatus()?.model_details?.length">Save a Gemini key to load the available free models and their context limits.</p>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gemini-api-key">Gemini API key</label>
+          <p class="field-hint">Stored using the operating system credential vault. The key is never saved in app settings or the database.</p>
+          <input id="gemini-api-key" class="field-input" type="password" autocomplete="new-password"
+                 [ngModel]="geminiApiKey()" (ngModelChange)="geminiApiKey.set($event)"
+                 placeholder="Paste a newly rotated key" />
+          <span class="field-hint" role="status">{{ geminiCredentialConfigured() ? 'A Gemini key is saved in secure storage.' : 'No Gemini key is saved.' }}</span>
+        </div>
+        <p class="field-hint">PCOS restricts Gemini model selection to free-tier models and does not enable paid-only features. Keep the Google Cloud project on its free tier to avoid billable use.</p>
+      </ng-container>
+
+      <ng-template #localModelSettings>
+
+      <div class="field-group">
+        <label class="field-label" for="lm-studio-url">LM Studio URL</label>
+        <p class="field-hint">The local LLM server endpoint — all AI agent calls go here</p>
+        <input id="lm-studio-url" class="field-input" type="text"
+               [ngModel]="lmStudioUrl()" (ngModelChange)="lmStudioUrl.set($event)"
+               placeholder="http://127.0.0.1:1234/v1" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="lm-model-name">Model Name</label>
+        <p class="field-hint">Exact model name as loaded in LM Studio</p>
+        <input id="lm-model-name" class="field-input" type="text"
+               [ngModel]="lmModel()" (ngModelChange)="lmModel.set($event)"
+               placeholder="gemma-4-e4b-it-ultra-uncensored-heretic" />
+      </div>
+      </ng-template>
+
+      <div class="field-group">
+        <label class="field-label" for="backend-url">Backend URL</label>
+        <p class="field-hint">{{ desktopManagedBackend ? 'Managed by this PCOS desktop instance so permissions stay attached to its own backend.' : 'PCOS FastAPI backend address' }}</p>
+        <input id="backend-url" class="field-input" type="text"
+               [ngModel]="backendUrl()" (ngModelChange)="backendUrl.set($event)"
+               [readonly]="desktopManagedBackend" placeholder="http://127.0.0.1:8000/api" />
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" (click)="saveAgentEnv()">
+          {{ saved() ? '✓ Saved' : 'Save AI Provider' }}
+        </button>
+        <button class="btn-secondary" (click)="resetAgentEnv()">Reset to Defaults</button>
+      </div>
+
+      <div class="env-note">
+        <span class="note-icon">ℹ</span>
+        Provider and model settings apply to all default AI calls immediately. Agent-specific model profiles stay attached to their saved agents.
+      </div>
+      <p *ngIf="providerError()" class="field-hint" role="alert">{{ providerError() }}</p>
+      <p *ngIf="aiProvider() === 'gemini' && providerStatus() as status" class="field-hint" role="status">
+        Gemini status: {{ status.status }}<ng-container *ngIf="status.context_length"> · API reported input context {{ status.context_length | number }} tokens</ng-container><ng-container *ngIf="status.model_available === false"> · selected model unavailable</ng-container>
+      </p>
+    </div>
+
+    <!-- Privacy Policy -->
+    <div class="settings-card">
+      <div class="card-header">
+        <div class="card-icon shield">◉</div>
+        <div>
+          <h3 class="card-title">Privacy Policy</h3>
+          <p class="card-sub">Data capture, retention, and exclusion rules</p>
+        </div>
+      </div>
+
+      <!-- Screenshot toggle -->
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Screenshot Capture</div>
+          <div class="toggle-sub">Capture screen frames alongside action events</div>
+        </div>
+        <button class="toggle-btn" [class.on]="screenshotEnabled()"
+                type="button" role="switch" [attr.aria-checked]="screenshotEnabled()" aria-label="Capture screenshots with action events"
+                (click)="screenshotEnabled.set(!screenshotEnabled())">
+          <span class="toggle-knob"></span>
+        </button>
+      </div>
+
+      <!-- Retention -->
+      <div class="field-group">
+        <label class="field-label" for="retention-hours">Raw Data Retention (hours)</label>
+        <p class="field-hint">Events older than this are auto-purged. Set 0 to purge immediately.</p>
+        <input id="retention-hours" class="field-input" type="number" min="0" max="8760"
+               [ngModel]="retentionHours()" (ngModelChange)="retentionHours.set($event)" />
+      </div>
+
+      <!-- Exclusions -->
+      <div class="field-group">
+        <label class="field-label" for="new-exclusion">Pre-Capture Exclusions</label>
+        <p class="field-hint">Apps or window titles never captured — enforced before data hits disk</p>
+        <div class="exclusion-tags">
+          <span *ngFor="let exc of exclusions()" class="exclusion-tag">
+            {{ exc }}
+            <button class="tag-remove" type="button" (click)="removeExclusion(exc)" [attr.aria-label]="'Remove exclusion ' + exc">✕</button>
+          </span>
+        </div>
+        <div class="exclusion-add">
+          <input id="new-exclusion" class="field-input flex1" type="text"
+                 [ngModel]="newExclusion()" (ngModelChange)="newExclusion.set($event)"
+                 (keyup.enter)="addExclusion()"
+                 placeholder="e.g. Signal, Incognito..." />
+          <button class="btn-secondary" (click)="addExclusion()">Add</button>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-primary" (click)="savePrivacy()">
+          {{ privacySaved() ? '✓ Saved' : 'Save Policy' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Manual Purge -->
+    <div class="settings-card danger-card">
+      <div class="card-header">
+        <div class="card-icon danger">⊠</div>
+        <div>
+          <h3 class="card-title">Manual Purge</h3>
+          <p class="card-sub">Delete all raw events older than current retention period now</p>
+        </div>
+      </div>
+
+      <p class="purge-desc">
+        This immediately deletes all raw events and world state snapshots older than your current
+        retention setting. This action is irreversible.
+      </p>
+
+      <div *ngIf="purgeCount() !== null" class="purge-result">
+        ✓ Purged {{ purgeCount() }} records
+      </div>
+
+      <button class="btn-danger" (click)="triggerPurge()" [disabled]="purgeInProgress()">
+        {{ purgeInProgress() ? '⟳ Purging...' : '⊠ Trigger Purge Now' }}
+      </button>
+    </div>
+
+  </div>
+</div>

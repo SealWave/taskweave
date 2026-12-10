@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCOS — Error</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      background: #0d1117;
+      color: #e6edf3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, monospace;
+      font-size: 14px;
+    }
+    .icon  { font-size: 48px; margin-bottom: 20px; }
+    .title { font-size: 18px; font-weight: 600; color: #f85149; }
+    .msg   { color: #8b949e; margin-top: 10px; font-size: 13px; max-width: 480px; text-align: center; }
+    .hint  {
+      margin-top: 20px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 12px;
+      font-family: monospace;
+      color: #8b949e;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .btn {
+      margin-top: 24px;
+      padding: 8px 20px;
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #e6edf3;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { background: #30363d; }
+  </style>
+</head>
+<body>
+  <div class="icon">⚠</div>
+  <div class="title">Backend failed to start</div>
+  <div class="msg" id="err-msg">Unknown error</div>
+  <div class="hint">
+    Make sure the Python environment is set up:<br>
+    <code>cd backend && pip install -r requirements.txt</code><br><br>
+    Then ensure uvicorn is available:<br>
+    <code>.venv/bin/python -m uvicorn app.main:app --port 8000</code>
+  </div>
+  <button class="btn" onclick="window.pcos.retryStartup()">Retry startup</button>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const msg = params.get('msg');
+    if (msg) document.getElementById('err-msg').textContent = msg;
+  </script>
+</body>
+</html>

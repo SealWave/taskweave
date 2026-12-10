@@ -1,0 +1,111 @@
+<main class="monitor-page">
+  <header class="monitor-header">
+    <div>
+      <p class="eyebrow">PIPELINE PLANNING</p>
+      <h1>AI Monitor</h1>
+      <p>Start planning from a pipeline and watch live model-stage updates here. Once the plan is ready, build the permissioned agent from it.</p>
+    </div>
+    <button type="button" class="quiet-button" (click)="loadHistory()">Refresh history</button>
+  </header>
+
+  <div class="monitor-layout">
+    <aside class="conversation-sidebar" aria-label="Planning history grouped by pipeline">
+      <h2>Pipeline history</h2>
+      <p *ngIf="loading()" class="muted">Loading pipelines…</p>
+      <p *ngIf="!loading() && !history().length" class="muted">No pipelines yet. Record and process a capture to begin.</p>
+      <div *ngFor="let group of history()" class="pipeline-group">
+        <button type="button" class="pipeline-heading" [class.selected]="selectedPipeline()?.id === group.pipeline.id"
+          (click)="selectPipeline(group.pipeline)">
+          <span>{{ pipelineLabel(group.pipeline) }}</span><small>{{ conversationsFor(group.pipeline.id).length }} runs</small>
+        </button>
+        <button type="button" class="history-entry" *ngFor="let conversation of conversationsFor(group.pipeline.id)"
+          [class.active]="selectedConversation()?.id === conversation.id"
+          (click)="selectPipeline(group.pipeline); selectConversation(conversation)">
+          <span class="history-dot" [class]="'history-dot state-' + conversation.status"></span>
+          <span class="history-copy"><span>{{ conversation.inlineEvents ? 'Pipeline capture annotation' : (conversation.goal || (conversation.plan_id ? 'Plan ' + conversation.plan_id.slice(0, 8) : 'Planning run')) }}</span>
+            <small>{{ conversation.created_at | date:'MMM d, HH:mm' }} · {{ conversation.status }}</small></span>
+          <span class="history-tokens" *ngIf="conversation.token_usage?.availability !== 'unavailable'">
+            {{ tokenLabel(conversation.token_usage.total_tokens) }} tokens
+          </span>
+        </button>
+        <button *ngIf="group.hasMore" type="button" class="load-more" (click)="loadMoreConversations(group)">Load older runs</button>
+      </div>
+    </aside>
+
+    <section class="conversation-panel" aria-label="Selected pipeline planning conversation">
+      <div class="conversation-toolbar">
+        <div>
+          <h2>{{ selectedPipeline() ? pipelineLabel(selectedPipeline()!) : 'Choose a pipeline' }}</h2>
+          <p *ngIf="selectedConversation() as conversation">{{ conversation.status }} · {{ conversation.created_at | date:'medium' }}</p>
+          <p *ngIf="!selectedConversation() && selectedPipeline()">Create a planning run. This does not execute desktop actions.</p>
+        </div>
+        <div class="toolbar-links">
+          <a *ngIf="selectedPipeline() as pipeline" class="quiet-button" [routerLink]="['/pipelines']" [queryParams]="{pipeline:pipeline.id}">Open pipeline</a>
+          <a *ngIf="selectedConversation()?.plan_id as planId" class="quiet-button" [routerLink]="['/workflows']" [queryParams]="{view:'plans', plan:planId}">Open plan</a>
+          <a *ngIf="selectedConversation()?.status === 'completed' && selectedConversation()?.plan_id"
+             class="quiet-button"
+             [routerLink]="['/agent-builder']"
+             [queryParams]="{pipeline:selectedConversation()!.pipeline_id, conversation:selectedConversation()!.id, plan:selectedConversation()!.plan_id}">
+            Build agent from plan
+          </a>
+        </div>
+      </div>
+
+      <div class="conversation-events" aria-live="polite" aria-relevant="additions text">
+        <div *ngIf="selectedConversation()?.status === 'running'" class="live-run-status" role="status">
+          <span class="live-run-indicator" aria-hidden="true"></span>
+          <span><strong>AI is building the plan</strong><small>{{ liveProgressLabel() }}</small></span>
+        </div>
+        <div *ngIf="!selectedConversation() && !selectedPipeline()" class="conversation-empty">
+          <span class="empty-mark">◈</span><h3>Planning conversations</h3>
+          <p>Select a pipeline to review its history or start a new planning run.</p>
+        </div>
+        <div *ngIf="selectedPipeline() && !selectedConversation()" class="conversation-empty">
+          <h3>Ready to plan</h3>
+          <p>Optionally refine the goal. The run creates a reviewable plan; generated bots are not executed here.</p>
+        </div>
+        <article *ngFor="let event of events()" class="conversation-event" [class]="'conversation-event event-' + event.event_type">
+          <div class="event-meta"><span>{{ event.actor === 'user' ? 'You' : eventActorLabel(event) }}</span><time>{{ event.created_at | date:'shortTime' }}</time></div>
+          <p>{{ eventLabel(event) }}</p>
+          <div class="event-usage" *ngIf="event.event_type === 'agent_usage'">
+            <span>Input <b>{{ tokenLabel(event.payload['input_tokens']) }}</b></span>
+            <span>Output <b>{{ tokenLabel(event.payload['output_tokens']) }}</b></span>
+            <span *ngIf="event.payload['total_tokens'] !== null && event.payload['total_tokens'] !== undefined">Total <b>{{ tokenLabel(event.payload['total_tokens']) }}</b></span>
+            <span *ngIf="event.payload['latency_ms'] !== null && event.payload['latency_ms'] !== undefined">Latency <b>{{ event.payload['latency_ms'] }} ms</b></span>
+            <span *ngIf="event.payload['output_tokens_per_second'] !== null && event.payload['output_tokens_per_second'] !== undefined">Output speed <b>{{ event.payload['output_tokens_per_second'] }} tok/s</b></span>
+            <small>{{ event.payload['model'] }} · {{ event.payload['usage_available'] ? 'reported by provider' : 'usage unavailable' }}</small>
+          </div>
+          <div class="event-usage" *ngIf="event.event_type === 'agent_context'">
+            <span>Estimated context <b>{{ tokenLabel(event.payload['estimated_tokens']) }}</b> / {{ tokenLabel(event.payload['context_length']) }}</span>
+            <span>Approx. use <b>{{ (100 * (event.payload['usage'] || 0)) | number:'1.0-0' }}%</b></span>
+            <small>Approximate tokenizer estimate</small>
+          </div>
+          <a *ngIf="event.event_type === 'plan_complete' && event.payload['plan_id']" [routerLink]="['/workflows']" [queryParams]="{view:'plans', plan:event.payload['plan_id']}">Review generated plan</a>
+        </article>
+        <p class="connection-state" *ngIf="streamStatus()">
+          {{ streamStatus() }}
+          <button *ngIf="streamStatus().includes('paused') && selectedConversation() as current" type="button" (click)="selectConversation(current)">Reconnect</button>
+        </p>
+      </div>
+
+      <section class="usage-summary" *ngIf="selectedConversation() as current" aria-label="Conversation token usage">
+        <div><span>Input tokens</span><strong>{{ tokenLabel(current.token_usage?.input_tokens) }}</strong></div>
+        <div><span>Output tokens</span><strong>{{ tokenLabel(current.token_usage?.output_tokens) }}</strong></div>
+        <div><span>Total tokens</span><strong>{{ tokenLabel(current.token_usage?.total_tokens) }}</strong></div>
+        <small>{{ usageDescription(current.token_usage) }} · {{ current.token_usage?.model_calls ?? 0 }} model calls</small>
+      </section>
+
+      <form class="planning-composer" (ngSubmit)="startConversation()">
+        <label for="planning-goal">Optional planning goal</label>
+        <textarea id="planning-goal" name="goal" [(ngModel)]="goal" maxlength="2000"
+          placeholder="For example: focus on the steps that can be repeated safely."></textarea>
+        <div class="composer-actions">
+          <span *ngIf="error()" role="alert">{{ error() }}</span>
+          <button type="submit" [disabled]="!selectedPipeline() || busy() || selectedConversation()?.status === 'running'">
+            {{ busy() ? 'Starting…' : 'Start planning run' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>

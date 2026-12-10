@@ -1,0 +1,75 @@
+{
+  "name": "pcos",
+  "version": "0.1.0",
+  "description": "Personal Cognitive Operating System — AI-powered desktop automation",
+  "main": "electron/main.js",
+  "homepage": "https://github.com/pcos-app/pcos",
+  "author": {
+    "name": "PCOS Team",
+    "email": "team@pcos.app"
+  },
+  "private": true,
+  "scripts": {
+    "dev":          "concurrently --kill-others --names \"ng,electron\" \"npm run angular:dev\" \"npm run electron:dev\"",
+    "angular:dev":  "frontend/node_modules/.bin/ng serve --project frontend --port 4200 --configuration development",
+    "electron:dev": "node_modules/.bin/wait-on http://localhost:4200 && ELECTRON_DEV=1 node_modules/.bin/electron .",
+    "build":        "frontend/node_modules/.bin/ng build --project frontend --configuration production",
+    "electron":     "node_modules/.bin/electron .",
+    "smoke:ui":     "node electron/smoke-ui.mjs",
+    "start":        "npm run build && npm run electron",
+    "dist:linux":   "npm run build && frontend/node_modules/.bin/electron-builder --linux",
+    "dist:win":     "npm run build && frontend/node_modules/.bin/electron-builder --win",
+    "dist:all":     "npm run build && frontend/node_modules/.bin/electron-builder --linux --win"
+  },
+  "build": {
+    "appId": "com.pcos.app",
+    "productName": "PCOS",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/frontend/browser/**/*",
+      "!**/__pycache__/**"
+    ],
+    "extraResources": [
+      {
+        "from": ".venv",
+        "to": ".venv",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": ["app/**/*.py", "app/workflows/fixtures/**/*", "scripts/seed_youtube_demo.py", "requirements.txt"]
+      }
+    ],
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] },
+        { "target": "deb",      "arch": ["x64"] }
+      ],
+      "category": "Utility",
+      "icon": "assets/icon.png"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "electron": "^43.3.0",
+    "electron-builder": "^26.0.0",
+    "wait-on": "^8.0.0"
+  }
+}

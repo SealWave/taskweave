@@ -1,0 +1,18 @@
+<section class="workflows-shell" aria-labelledby="workflows-title">
+  <header class="workflows-heading">
+    <div>
+      <p class="eyebrow">BUILD & REVIEW</p>
+      <h1 id="workflows-title">Workflows</h1>
+      <p>Review plans and bot definitions generated from your recorded pipelines.</p>
+    </div>
+    <nav class="workflow-views" aria-label="Workflow views">
+      <button type="button" [class.active]="view() === 'plans'" [attr.aria-pressed]="view() === 'plans'" (click)="selectView('plans')">Plans</button>
+      <button type="button" [class.active]="view() === 'bots'" [attr.aria-pressed]="view() === 'bots'" (click)="selectView('bots')">Bots</button>
+      <button type="button" [class.active]="view() === 'history'" [attr.aria-pressed]="view() === 'history'" (click)="selectView('history')">History</button>
+    </nav>
+  </header>
+
+  <app-automations *ngIf="view() === 'plans'" />
+  <app-bots *ngIf="view() === 'bots'" />
+  <app-agents *ngIf="view() === 'history'" />
+</section>

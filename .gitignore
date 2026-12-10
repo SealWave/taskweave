@@ -1,0 +1,73 @@
+# Dependencies
+node_modules
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Build outputs (Electron)
+# Keep AppImage but exclude unpacked directories
+dist-electron/linux-unpacked/
+dist-electron/*-unpacked/
+dist-agent-*
+dist-global-*
+dist-instance-*
+dist-task-*
+dist/
+build/
+
+# Keep the AppImage
+!dist-electron/*.AppImage
+
+# IDE
+.vscode
+.idea
+.cursor
+.claude
+.kiro
+.superpowers
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache
+.pytest_cache
+.mypy_cache
+
+# User data (sensitive)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# OpenAdapt captures (can be large)
+.openadapt/
+
+# PCOS user data
+.pcos/
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+
+# Exclude all build artifacts (too large for GitHub)
+dist-electron/
